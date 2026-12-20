@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Utilities intelligence terminal</title>
+<meta name="claude:search" content="An industry intelligence dashboard for the U.S. utilities sector, focused on wildfire risk, AI in utilities, grid modernization, regulation and sustainability. Readers scan a pulse board, top headlines, risks, opportunities, a regulatory watch and a calendar, then open topic tabs of sourced briefs with diligence questions, search and filter them, and star items to a watchlist. It looks like a calm terminal in warm white, charcoal and muted green with blue accents. Also called an energy news tracker, ESG/EHS briefing or utility sector monitor.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f4ee,#15181a);--card:light-dark(#fffdf8,#1d2124);--line:light-dark(#e2ded3,#2c3236);
+--ink:light-dark(#22262a,#e9e6de);--mute:light-dark(#5d6460,#a3aaa5);
+--band:light-dark(#23282b,#0e1112);--bandink:#efece4;
+--green:light-dark(#4f6f56,#94b59a);--greenbg:light-dark(#e5ece3,#1f2b23);
+--blue:light-dark(#2f5f86,#8db6da);--bluebg:light-dark(#e3ebf2,#1b2731);
+--hp:light-dark(#a6452f,#e48f78);--hpbg:light-dark(#f5e2dc,#3a221c);
+--watch:light-dark(#8a6512,#ddb55e);--watchbg:light-dark(#f3ead4,#33291a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+header{background:var(--band);color:var(--bandink);position:sticky;top:0;z-index:5}
+.top{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;padding-block:14px 10px}
+.top h1{font:600 22px/1.1 "Space Grotesk",sans-serif;margin:0;letter-spacing:-.01em}
+.top .ed{color:#b9c2bb;font-size:14px}
+.top .grow{flex:1}
+#q{background:#33393c;border:1px solid #485053;color:var(--bandink);border-radius:8px;padding:9px 12px;font-size:16px;width:min(320px,100%);min-height:44px}
+#q::placeholder{color:#a9b1ac}
+nav{display:flex;gap:4px;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}
+nav a{flex:none;color:#cfd6d1;text-decoration:none;padding:9px 12px;border-radius:7px;font-size:15px;min-height:40px;display:flex;align-items:center;gap:6px}
+nav a:hover{background:#30373a}
+nav a[aria-current=page]{background:#e9e6de;color:#1c2023;font-weight:600}
+nav .n{font:500 12px "IBM Plex Mono",monospace;background:#3e4649;color:#e9e6de;border-radius:10px;padding:1px 7px}
+nav a[aria-current=page] .n{background:var(--green);color:#fff}
+main{padding-block:24px 56px}
+h2{font:600 clamp(26px,3.6vw,40px)/1.08 "Space Grotesk",sans-serif;margin:0 0 10px;letter-spacing:-.015em}
+h3{font:600 19px/1.25 "Space Grotesk",sans-serif;margin:0 0 10px}
+.lede{font-size:17px;max-width:70ch;color:var(--ink);margin:0 0 6px}
+.sub{color:var(--mute);font-size:14px;margin:0}
+section{margin-top:34px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;border-radius:20px;padding:2px 9px;white-space:nowrap}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.s-hp{color:var(--hp);background:var(--hpbg)}.s-watch{color:var(--watch);background:var(--watchbg)}
+.s-emerging{color:var(--blue);background:var(--bluebg)}.s-stable{color:var(--green);background:var(--greenbg)}
+.tag{font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:1px 7px;white-space:nowrap}
+.tag.c-confirmed{color:var(--green);border-color:currentColor}
+.tag.c-proposed,.tag.c-pending{color:var(--watch);border-color:currentColor}
+.tag.c-forecast,.tag.c-reported{color:var(--blue);border-color:currentColor;border-style:dashed}
+.new{font-size:12px;font-weight:600;color:#fff;background:var(--green);border-radius:5px;padding:1px 6px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--blue);display:inline-block}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:14px}
+/* pulse board */
+.hero{display:grid;gap:20px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.take{background:var(--band);color:var(--bandink);border-radius:14px;padding:22px}
+.take h2{color:var(--bandink)}
+.take p{color:#d6dbd6;margin:0 0 10px}
+.take .sub{color:#aab3ad}
+.pulse{display:grid;gap:8px}
+.prow{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-decoration:none;color:inherit}
+.prow:hover{border-color:var(--green)}
+.prow b{font-weight:600;font-size:15px}
+.meter{height:10px;border-radius:5px;background:var(--line);overflow:hidden;position:relative}
+.meter i{position:absolute;inset:0 auto 0 0;border-radius:5px}
+.prow small{display:block;color:var(--mute);font-size:13px;line-height:1.35;margin-top:2px}
+.trend{font:500 13px "IBM Plex Mono",monospace;color:var(--mute);white-space:nowrap}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px}
+.fig{border-top:2px solid var(--ink);padding-top:8px}
+.fig strong{display:block;font:600 28px/1.1 "Space Grotesk",sans-serif}
+.fig span{display:block;font-size:14px;color:var(--mute);line-height:1.35}
+.fig a{font-size:13px}
+/* lists */
+ol.heads{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+ol.heads li{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
+ol.heads li>span{font:600 22px/1 "Space Grotesk",sans-serif;color:var(--green)}
+.hl{font-weight:600;font-size:16px;line-height:1.35;background:none;border:0;padding:0;text-align:left;cursor:pointer;color:var(--ink)}
+.hl:hover{color:var(--blue)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:4px 0;font-size:13px;color:var(--mute)}
+ul.plain{list-style:none;margin:0;padding:0}
+ul.plain li{padding:10px 0;border-bottom:1px solid var(--line)}
+ul.plain li:last-child{border-bottom:0}
+ul.plain p{margin:3px 0 0;font-size:15px;color:var(--mute)}
+.tl{display:grid;gap:0}
+.tl div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.tl b{font:500 14px "IBM Plex Mono",monospace;color:var(--blue)}
+.tl em{font-style:normal;color:var(--mute);font-size:13px}
+.kt{counter-reset:k;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.kt div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.kt h4{margin:0 0 6px;font:600 16px/1.3 "Space Grotesk",sans-serif;color:var(--green)}
+.kt p{margin:0;font-size:15px}
+/* filters */
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:none;padding:8px 12px;min-height:40px;cursor:pointer;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+select{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:8px 10px;min-height:40px;font-size:16px}
+.btn{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:8px 12px;min-height:40px;cursor:pointer;font-size:14px}
+.btn:hover{border-color:var(--green)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:5px 11px;font-size:14px;cursor:pointer;min-height:34px}
+.chip[aria-pressed=true]{background:var(--greenbg);border-color:var(--green);color:var(--green);font-weight:600}
+.chip.off{opacity:.6}
+/* cards */
+.cards{display:grid;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h3{font-size:18px;margin:6px 0 6px}
+.card .sum{margin:0 0 8px;font-size:15.5px}
+.card details summary{cursor:pointer;color:var(--blue);font-weight:600;font-size:14px;min-height:32px;display:inline-flex;align-items:center}
+.brief{display:grid;gap:12px;align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:8px}
+.brief div{border-left:2px solid var(--line);padding-left:12px}
+.brief h5{margin:0 0 3px;font-size:13px;color:var(--mute);font-weight:600}
+.brief p,.brief ul{margin:0;font-size:15px}
+.brief ul{padding-left:18px}
+.foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:10px;font-size:14px}
+.star{border:1px solid var(--line);background:none;border-radius:8px;min-height:40px;padding:6px 10px;cursor:pointer;font-size:14px}
+.star[aria-pressed=true]{background:var(--watchbg);border-color:var(--watch);color:var(--watch);font-weight:600}
+.cover{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cover span{font-size:13px;border-radius:6px;padding:2px 8px;background:var(--greenbg);color:var(--green)}
+.cover span.none{background:none;border:1px dashed var(--line);color:var(--mute)}
+.empty{padding:28px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:12px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--mute)}
+.note{font-size:14px;color:var(--mute);max-width:80ch}
+.dq{display:grid;gap:14px}
+.dq .panel h3{margin-bottom:6px}
+.dq ol{margin:6px 0 0;padding-left:20px;font-size:15px}
+.dq li{margin:4px 0}
+.refs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.refs button{font-size:13px;background:var(--bluebg);color:var(--blue);border:0;border-radius:6px;padding:4px 8px;cursor:pointer;text-align:left}
+footer{border-top:1px solid var(--line);padding-block:24px;font-size:14px;color:var(--mute)}
+@media(max-width:600px){header{position:static}.prow{grid-template-columns:minmax(0,1fr) auto}.prow .meter{grid-column:1/-1;order:3}.tl div{grid-template-columns:6.2em minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.card,.prow{transition:border-color .15s}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <h1>Utilities intelligence terminal</h1>
+    <span class="ed" id="ed">Edition of Sun, Dec 20, 2026 · week of Dec 14–20</span>
+    <span class="grow"></span>
+    <label for="q" class="sub" style="position:absolute;left:-9999px">Search all briefs</label>
+    <input id="q" type="search" placeholder="Search briefs, e.g. PJM, Eaton, NERC" autocomplete="off">
+  </div>
+  <div class="wrap"><nav id="nav" aria-label="Sections"></nav></div>
+</header>
+<main class="wrap" id="view" tabindex="-1"><p>Loading the briefing…</p></main>
+<footer class="wrap">
+  <p><b>How this edition was built.</b> Compiled on Dec 20, 2026 from web search results that link to regulators, company filings, law-firm alerts and trade press. Every item links to the source it came from. Labels show how firm each item is: <b>Confirmed</b> (final action or company disclosure), <b>Proposed</b>, <b>Pending</b> (decision or result not yet out), <b>Forecast</b>, and <b>Reported</b> (secondary coverage where the primary text was not checked, or where sources disagree). Check the primary docket before relying on any item for advice or a transaction.</p>
+  <p>“New” marks items dated within 7 days of the edition date. A blue dot marks items you haven't opened in this browser. Stars and watched topics stay in this browser only.</p>
+</footer>
+<script>
+{
+const ED = '2026-12-20';
+const CATS = {
+  wildfire:{n:'Wildfire & risk',s:'hp',t:'Heating',lvl:92,why:'Eaton claim deadlines, CPUC fights over who pays, Oregon liability debate',subs:['Mitigation plans','PSPS','Fault detection & analytics','Vegetation & inspection','Hardening & undergrounding','Liability & insurance','Risk modeling','Incidents & lessons']},
+  ai:{n:'AI & technology',s:'emerging',t:'Rising',lvl:64,why:'AI sensors on poles, cyber orders naming AI threats, governance lagging adoption',subs:['AI adoption','Predictive maintenance','AI wildfire detection','Smart grid & metering','AI in EHS compliance','Data center demand','Cyber & OT risk','AI governance']},
+  climate:{n:'Climate & sustainability',s:'watch',t:'Diverging',lvl:58,why:'Federal rollbacks in court while state disclosure and storage keep moving',subs:['Climate risk & resilience','GHG & decarbonization','Clean energy transition','Battery storage','Electrification & DSM','Water','Biodiversity & land use','Scope 1-3 emissions']},
+  reg:{n:'Regulatory & policy',s:'hp',t:'Heating',lvl:88,why:'New federal permitting law, FERC large-load dockets, NERC data center standards',subs:['FERC','EPA','DOE','OSHA','NERC','State PUCs','CPUC','SEC','State legislation']},
+  grid:{n:'Grid & infrastructure',s:'hp',t:'Heating',lvl:80,why:'PJM auction results due Dec 22, DOE emergency orders, record capex',subs:['T&D investment','Reliability & resilience','Aging assets','DERs','Microgrids & VPPs','Storage & integration','Load growth','Extreme weather']},
+  esg:{n:'ESG / EHS crossover',s:'watch',t:'Steady',lvl:55,why:'First SB 253 reports filed, coal ash and PFAS deadlines shifting, heat rule stalled',subs:['Permitting & compliance','Air & water','Environmental justice','Worker & contractor safety','Hazmat & waste','Climate disclosure','Governance & risk','Legacy liabilities']}
+};
+const ST = {hp:'High priority',watch:'Watch',emerging:'Emerging',stable:'Stable'};
+const CF = {confirmed:'Confirmed',proposed:'Proposed',pending:'Pending',forecast:'Forecast',reported:'Reported'};
+
+/* Each brief: id, d (sort date), dl (display date if approximate), c (categories), sub (subtopics), s (status), cf (confirmation), h, sum, why, ro, cons, qs, src [name,url] */
+const I = [
+{id:'baaja',d:'2026-12-03',c:['reg','grid'],sub:['FERC','DERs','T&D investment','Permitting & compliance','State legislation'],s:'hp',cf:'confirmed',
+h:'Federal permitting overhaul (BAAJA) signed into law',
+sum:'The Bipartisan American Affordability and Jobs Act was signed on December 3, 2026, described by law firms as the largest rewrite of federal permitting law in about 50 years. It sets FERC at least seven required rulemakings within 18 months, including transmission planning (Sec. 2103). Sec. 2108 requires grid operators to file rules opening wholesale markets to distributed resources and aggregations, with filings due about June 1, 2027.',
+why:'Faster federal review can shorten timelines for transmission, generation and large-load projects, and the DER provisions create a federal path for virtual power plants.',
+ro:'Opportunity for transmission developers and DER aggregators; risk that compressed NEPA reviews draw litigation and community opposition. Exact deadlines should be read from the enacted text.',
+cons:'New permitting-strategy and NEPA advisory work, project schedule diligence, and DER market-readiness assessments for utilities and aggregators.',
+qs:['Which capital projects in the plan could move faster under the new review timelines, and what does that do to the rate base growth outlook?','How is management preparing for FERC transmission planning and DER market rules due in 2027?','What community and environmental-justice risks does faster permitting create for the project pipeline?'],
+src:['Sidley Austin, “BAAJA Is Now Law”','https://www.sidley.com/en/insights/newsupdates/2026/12/baaja-is-now-law-sweeping-changes-to-environmental-review-permitting-and-energy-regulation']},
+
+{id:'pjm',d:'2026-12-15',c:['grid','reg'],sub:['Load growth','Reliability & resilience','FERC'],s:'hp',cf:'pending',
+h:'PJM 2029/2030 capacity auction closed; results due Dec 22',
+sum:'Bidding in PJM’s Base Residual Auction for June 2029–May 2030 closed December 15, with results to be posted December 22. Prices are bounded by a $181.91 floor and a $337.83/MW-day cap. Recent auctions cleared at or near the cap, and outside forecasts expect the same, which is a prediction, not a result.',
+why:'Capacity prices flow into retail bills across 13 states and D.C. and are the clearest market signal of data-center-driven scarcity.',
+ro:'Another cap-clearing result would intensify affordability politics and pressure on large-load tariffs; it also rewards new dispatchable and storage capacity.',
+cons:'Rate-impact modeling, resource adequacy reviews, and valuation work for generation assets in PJM.',
+qs:['How exposed are customer bills and earnings to a cap-clearing result for 2029/30?','What share of forecast load growth is backed by signed large-load contracts with financial security?','What new capacity is the company bringing to PJM, and on what timeline?'],
+src:['Technology.org, Dec 17, 2026','https://www.technology.org/2026/12/17/pjm-capacity-auction-data-centers-who-pays-2029/']},
+
+{id:'ferc1217',d:'2026-12-17',c:['reg','grid'],sub:['FERC','Load growth'],s:'watch',cf:'confirmed',
+h:'FERC December open meeting: rehearing order on PJM co-located load, hydro and SPP actions',
+sum:'At its December 17 meeting FERC issued an order on rehearing in the PJM co-located load proceeding, denied complaints against MISO and PJM, and amended the Klamath hydro license. It also approved Rock Island power sales contracts, a Hawks Nest Hydro conversion to sell into PJM, and Southwest Power Pool tariff revisions. FERC notes its summaries are not a substitute for the orders.',
+why:'The co-located load ruling shapes how data centers can sit beside existing generation, a key route for fast hyperscale interconnection.',
+ro:'Clarity on co-location helps deal certainty for generator–data center contracts, but cost allocation to other customers remains contested.',
+cons:'Transaction diligence on co-location deals; regulatory risk memos for generators and data center developers.',
+qs:['Does any existing or planned co-location deal depend on terms the rehearing order changes?','How are transmission costs from co-located load allocated in the company’s filings?'],
+src:['FERC, December 2026 meeting summaries','https://www.ferc.gov/news-events/news/summaries-december-2026-commission-meeting']},
+
+{id:'fercll',d:'2026-12-16',dl:'Jun 18, 2026 → comments Dec 2026',c:['reg','grid','ai'],sub:['FERC','Load growth','Data center demand'],s:'hp',cf:'pending',
+h:'Large-load interconnection: RTO compliance filings in comment periods',
+sum:'FERC issued six show-cause orders on June 18, 2026 directing PJM, MISO, SPP, NYISO, CAISO and ISO-NE to justify or reform how they interconnect large loads such as data centers. The resulting filings are now out for comment, with SPP comments due December 10 and MISO December 16 (both subject to extension motions). A related rulemaking, RM26-4, remains open.',
+why:'These dockets decide who pays for grid upgrades for data centers and how fast they can connect, the central cost-allocation question of the load boom.',
+ro:'Utilities with clear large-load tariffs and collateral rules can win load without shifting cost to households; laggards face regulatory pushback.',
+cons:'Tariff design support, large-load contract reviews, and ratepayer-impact analysis.',
+qs:['What collateral, minimum-take and exit-fee terms protect other customers if a data center leaves?','Which RTO compliance outcome would most change the company’s interconnection queue?'],
+src:['National Law Review, FERC large-load show-cause orders','https://natlawreview.com/article/ferc-large-load-tariffs-compliance-filing-comment-deadlines-imminent']},
+
+{id:'nercclo',d:'2026-11-16',c:['reg','ai','grid'],sub:['NERC','Data center demand','Reliability & resilience'],s:'watch',cf:'pending',
+h:'NERC files first reliability standards for data centers; FERC deadline Dec 31',
+sum:'Under a July 16, 2026 FERC order, NERC must file standards and registration criteria for computational loads by December 31, 2026. NERC petitioned on October 21 to add Computational Load Owner and Operator entities to its registry and on November 16 asked FERC to approve CLO-001-1 through CLO-003-1. Reported thresholds were raised to 50 MW and 100 kV in August; check the filed text.',
+why:'Large data centers would become registered entities with mandatory reliability obligations, including ride-through behavior that has tripped grids before.',
+ro:'Compliance burden for data center owners; utilities gain tools to manage sudden load loss. FERC action on the petitions is still pending.',
+cons:'NERC registration and compliance program build-outs for data center operators, a new client segment for reliability consultants.',
+qs:['Which customer sites would cross the registration thresholds?','How do interconnection agreements allocate responsibility for ride-through and load-loss events?'],
+src:['Willkie Farr, FERC orders new standards for computational loads','https://www.willkie.com/publications/2026/07/ferc-orders-new-reliability-standards-for-data-centers-and-other-computational-loads']},
+
+{id:'doe202c',d:'2026-12-14',c:['grid','reg'],sub:['DOE','Extreme weather','Reliability & resilience'],s:'watch',cf:'confirmed',
+h:'DOE issues emergency 202(c) orders to Duke Energy Carolinas and PJM',
+sum:'On December 14, 2026 DOE issued emergency orders under Federal Power Act section 202(c), including Order No. 202-26-43, letting Duke Energy Carolinas and PJM direct backup generation as a last resort before or during an Energy Emergency Alert 3. NERC’s winter assessment named SERC-East, the Carolinas, as the only U.S. area at elevated winter risk.',
+why:'Emergency orders let backup units run outside normal limits during extreme cold, a sign of tight winter margins in the Southeast.',
+ro:'Lower outage risk this winter, but potential air-permit exceedances and community scrutiny when backup units run.',
+cons:'Air permit compliance tracking for emergency operations; winter readiness reviews.',
+qs:['How many hours did backup generation run under emergency orders, and with what emissions?','What winterization spending followed the last cold-weather event?'],
+src:['DOE, 2026 202(c) orders','https://www.energy.gov/ceser/2026-doe-202c-orders']},
+
+{id:'nercwra',d:'2026-11-18',dl:'Nov 2026',c:['grid'],sub:['Reliability & resilience','Extreme weather','Storage & integration'],s:'stable',cf:'confirmed',
+h:'NERC winter outlook improves; Carolinas the only elevated U.S. area',
+sum:'NERC’s 2026–2027 Winter Reliability Assessment says added resources, delayed retirements and better cold-weather performance improved the outlook. On-peak capacity grew 26.2 GW from last winter, led by batteries and gas, according to trade press coverage. It adds new analysis of natural gas delivery limits to power plants.',
+why:'Fewer areas at risk eases near-term reliability pressure, but the gains depend partly on delayed retirements.',
+ro:'Storage is now a material winter resource; gas pipeline constraints remain the main tail risk.',
+cons:'Resource adequacy and fuel-security assessments.',
+qs:['Which planned retirements were delayed, and what does that mean for emissions targets?','How firm is gas supply to the company’s plants during a multi-day cold snap?'],
+src:['Power Engineering, NERC winter outlook','https://www.power-eng.com/operations-maintenance/nerc-resource-additions-better-generator-performance-improve-winter-outlook/']},
+
+{id:'eaton',d:'2026-12-13',c:['wildfire','esg'],sub:['Liability & insurance','Incidents & lessons'],s:'hp',cf:'confirmed',
+h:'Eaton Fire: SCE compensation claims close Dec 31; injury lawsuits due Jan 7',
+sum:'Southern California Edison extended its Wildfire Recovery Compensation Program deadline to December 31, 2026, and reports more than 6,700 claims and nearly $750 million paid to over 5,300 claimants. Wrongful death and injury lawsuits must be filed by January 7, 2027; property-only claims have until January 7, 2028. The first bellwether trial is set for March 8, 2027. Fire investigators concluded arcing at an out-of-service SCE transmission facility caused the fire.',
+why:'Direct-payment programs are becoming the template for limiting litigation costs after a utility-caused fire.',
+ro:'The size of claims filed by year-end and the bellwether outcome will set SCE’s exposure and test the California Wildfire Fund.',
+cons:'Claims program design, idle-asset risk reviews, and insurance and reserve diligence.',
+qs:['How many out-of-service or idle lines remain energized or unremoved in high fire-threat areas?','What share of expected Eaton losses is covered by insurance, the Wildfire Fund and customer rates?','What did the company change in de-energized asset procedures after the cause finding?'],
+src:['LAist, Eaton Fire payout and lawsuit deadlines','https://laist.com/news/climate-environment/eaton-fire-survivors-edison-payout-and-lawsuit-deadlines']},
+
+{id:'pgeug',d:'2026-12-15',dl:'Mid-Dec 2026',c:['wildfire','grid'],sub:['Hardening & undergrounding','Mitigation plans','T&D investment'],s:'watch',cf:'confirmed',
+h:'PG&E undergrounds a record 400 miles in 2026',
+sum:'PG&E says it energized 400 miles of underground lines in high fire-threat areas in 2026, its largest year, bringing the total since 2021 to 1,625 miles. It plans 307 more miles in 2027. PG&E says undergrounding cuts ignition risk on those lines by about 98% and outages by about 90%.',
+why:'Undergrounding is the most expensive mitigation and the subject of a live regulatory fight over how much customers should fund.',
+ro:'Lower ignition risk long term, but slower 2027 pace and a possible CPUC cut to eligible miles (see next item) limit rate base growth.',
+cons:'Mitigation cost-effectiveness studies comparing undergrounding with covered conductor.',
+qs:['What is the cost per mile, and how does it compare with covered conductor plus fast-trip settings?','How much of the 10-year plan does management expect the CPUC to approve?'],
+src:['PG&E press release','https://investor.pgecorp.com/news-events/press-releases/press-release-details/2026/PGE-Completes-400-Miles-of-Undergrounding-in-2026-Largest-Yearly-Total-Ever/default.aspx']},
+
+{id:'spd37',d:'2026-11-19',dl:'Nov 2026',c:['wildfire','reg'],sub:['Hardening & undergrounding','CPUC','Mitigation plans'],s:'hp',cf:'reported',
+h:'CPUC action could cut PG&E’s 5,000-mile undergrounding plan to about 1,100 eligible miles',
+sum:'A CPUC proposed decision implementing SB 884 would prioritize the highest-risk areas and require comparisons with cheaper options such as covered conductor. PG&E says it would reduce eligible miles in its 10-year plan from 5,000 to about 1,100. Coverage conflicts on whether the decision was adopted on November 19; confirm in the CPUC record.',
+why:'It sets the cost-benefit test California will apply to all large undergrounding programs.',
+ro:'Lower bill pressure for customers; slower capital growth for PG&E and a model other states may copy.',
+cons:'Cost-benefit and risk-reduction modeling to support or challenge mitigation plans.',
+qs:['How does the company’s risk model justify undergrounding over alternatives on a per-mile basis?','What happens to forecast rate base if eligible miles fall by three-quarters?'],
+src:['The Inference, CPUC proposal on PG&E undergrounding','https://theinference.org/article/cpuc-proposal-would-cut-pg-e-s-5-000-mile-undergrounding-plan-to-about-1-100-miles']},
+
+{id:'cpuc1203',d:'2026-12-03',c:['wildfire','reg','grid'],sub:['CPUC','Liability & insurance','DERs'],s:'watch',cf:'confirmed',
+h:'CPUC lowers 2027 Wildfire Fund charge, approves $933.8M Diablo Canyon costs',
+sum:'At its early-December voting meeting (reported as Dec. 2 or 3) the CPUC voted 5–0 to cut the Wildfire Fund non-bypassable charge to $0.00545/kWh for 2027 from $0.00591/kWh. It voted 4–1 to let PG&E recover $933.8 million in net 2027 costs for Diablo Canyon’s extended operation, up from $382.2 million for 2026. It also ordered PG&E, SCE and SDG&E to expand flexible service connections.',
+why:'The charge funds California’s backstop for utility wildfire claims; Diablo Canyon costs are a growing bill item.',
+ro:'Small bill relief from the lower charge; affordability pressure from nuclear extension costs.',
+cons:'Rate case and affordability analysis for California utilities.',
+qs:['How much Wildfire Fund capacity remains after Eaton claims?','What is the bill impact of Diablo Canyon costs through its extended life?'],
+src:['CalRegulatory, Dec. 3 CPUC voting','https://www.calregulatory.com/diablo-canyon-flexible-grid-connections/']},
+
+{id:'kincade',d:'2026-12-16',c:['wildfire','reg'],sub:['CPUC','Liability & insurance'],s:'watch',cf:'reported',
+h:'CPUC decision lets PG&E recover Kincade and Dixie fire costs',
+sum:'A December 2026 CPUC decision grants PG&E’s request to recover costs tied to the 2019 Kincade Fire and the 2021 Dixie Fire, according to a law-firm regulatory digest. Related actions set remedial plans for large utilities that miss energization timelines and widen Tribal access to energy data.',
+why:'Recovery of past fire costs from customers is the core political question in California wildfire policy.',
+ro:'Supports PG&E’s balance sheet; adds to the affordability debate and to calls for liability reform.',
+cons:'Regulatory recovery analysis in wildfire-exposed utility diligence.',
+qs:['Which wildfire costs remain unrecovered or under review?','How does the prudence standard apply to the company’s pending fire costs?'],
+src:['Stoel Rives, Energy regulatory update Dec 16, 2026','https://www.stoel.com/insights/reports/energy-regulatory-updates/december-16-2026']},
+
+{id:'ufa',d:'2026-12-14',c:['wildfire','esg'],sub:['Liability & insurance','CPUC','Environmental justice'],s:'watch',cf:'reported',
+h:'Fire survivor group petitions CPUC over $5.6B in unpaid compensation; utilities object',
+sum:'The Utility Fire Alliance asked the CPUC to examine unpaid wildfire compensation, estimating $5.6 billion remains because the PG&E Fire Victim Trust has paid 71.25% of determined losses. PG&E argues its bankruptcy plan bars further payments on resolved claims. SCE said it knows of no qualifying shortfalls, and SDG&E said it has had no utility-caused wildfire since 2007.',
+why:'Shortfalls in victim trusts feed public pressure against liability caps and cost recovery.',
+ro:'Reputational and political risk for PG&E; low direct legal risk given the bankruptcy plan.',
+cons:'Stakeholder and reputational risk assessment for wildfire-exposed utilities.',
+qs:['Are there any contingent obligations tied to the Fire Victim Trust?','How is the company engaging fire-affected communities ahead of 2027 legislation?'],
+src:['Gridley Herald, Dec 14, 2026','https://www.gridleyherald.com/2026/12/14/594579/utilities-oppose-wildfire-compensation-petition']},
+
+{id:'oregon',d:'2026-12-09',c:['wildfire','reg'],sub:['Liability & insurance','State legislation','State PUCs','Mitigation plans'],s:'watch',cf:'reported',
+h:'Oregon regulators tell lawmakers wildfire liability is driving up power costs',
+sum:'Oregon PUC officials told lawmakers that wildfire liability and mitigation spending are pushing bills toward unaffordable levels. A December 2 report estimates customers will pay about $2.2 billion for wildfire mitigation infrastructure from 2022 to 2028. One option is limiting liability for utilities that pay into a pre-disaster wildfire recovery fund.',
+why:'Oregon is laying groundwork for liability reform after 2025 bills stalled, with PacifiCorp’s verdicts as the backdrop.',
+ro:'A fund-for-limits model would reduce tail risk for PacifiCorp and Portland General Electric; survivors’ groups are likely to oppose.',
+cons:'Policy scenario analysis and wildfire fund design support.',
+qs:['What would a liability cap mean for the company’s cost of capital and credit rating?','How much is the company spending on mitigation in Oregon, and what is recoverable?'],
+src:['Capital Press, Dec 9, 2026','https://capitalpress.com/2026/12/09/wildfire-liability-for-utilities-driving-up-power-costs-for-oregonians-regulators-say/']},
+
+{id:'pacificorp',d:'2026-11-05',dl:'Q3 2026 10-Q',c:['wildfire','esg'],sub:['Liability & insurance','Incidents & lessons','Legacy liabilities'],s:'hp',cf:'confirmed',
+h:'PacifiCorp wildfire losses estimated at $2.85B; Oregon Supreme Court heard James case Nov 3',
+sum:'Berkshire Hathaway Energy’s third-quarter filing puts PacifiCorp’s cumulative estimated probable wildfire losses at about $2.85 billion, with about $2.3 billion paid in settlements as of September 30, 2026. It says material additional losses beyond accruals are reasonably possible. The Oregon Supreme Court heard argument in the James class action on November 3; a ruling is pending.',
+why:'PacifiCorp is the clearest case of wildfire liability straining a utility owned by a strong parent.',
+ro:'A ruling for plaintiffs would expand damages; a ruling for PacifiCorp would narrow class-wide liability across the West.',
+cons:'Legal-exposure and reserve analysis in Western utility diligence.',
+qs:['What range of outcomes is modeled for the James ruling?','Has wildfire exposure affected access to capital or credit ratings?','What PSPS and fast-trip changes followed the 2020 fires?'],
+src:['Berkshire Hathaway Energy Form 10-Q, Q3 2026','https://www.sec.gov/Archives/edgar/data/0001081316/000108131626000026/bhe-20260930.htm']},
+
+{id:'xcel',d:'2026-10-30',dl:'Q3 2026 filing',c:['wildfire'],sub:['Liability & insurance','Incidents & lessons'],s:'watch',cf:'confirmed',
+h:'Xcel: Marshall Fire settled; Smokehouse Creek claims still open',
+sum:'Xcel’s filings show the Marshall Fire settled for about $640 million without admitting fault, with all plaintiffs and insurers settled by mid-2026. For the 2024 Smokehouse Creek fire in Texas, SPS has settled the fatality claims, insurer claims and the three largest acreage claims. A Texas Attorney General suit filed in December 2025 remains, and Xcel has warned remaining claims could exceed $525 million in insurance.',
+why:'Shows wildfire liability spreading beyond California into Colorado and Texas.',
+ro:'Insurance capacity for wildfire is limited and costly for utilities in the plains and interior West.',
+cons:'Wildfire risk assessments for utilities outside California, an expanding market.',
+qs:['What wildfire insurance limits does the company carry, and at what cost trend?','Does the company have a PSPS program in plains and grassland service areas?'],
+src:['Xcel Energy Q3 2026 earnings release (Form 8-K)','https://www.sec.gov/Archives/edgar/data/72903/000007290326000178/xcelearningsreleaseq32026.htm']},
+
+{id:'sb254',d:'2026-04-30',dl:'Apr 2026 (still open)',c:['wildfire','reg'],sub:['Liability & insurance','State legislation','CPUC'],s:'emerging',cf:'proposed',
+h:'California liability reform options remain on the table for 2027',
+sum:'Under SB 254, the Wildfire Fund administrator told the Governor and Legislature in April 2026 that the fund and its continuation account are not durable on their own. A separate CPUC report in January 2026 recommended modifying strict liability for wildfires or capping noneconomic and punitive damages, and floated a broader catastrophe fund. No 2027 bill has surfaced yet.',
+why:'Strict liability (inverse condemnation) is the main reason California utilities carry a valuation discount.',
+ro:'Reform would be a major re-rating catalyst; failure leaves the Wildfire Fund exposed to another large fire.',
+cons:'Policy tracking and scenario valuation for investors in California utilities.',
+qs:['How would a damages cap change the company’s expected loss model?','What is management’s legislative strategy for 2027?'],
+src:['Nossaman, takeaways from the CPUC SB 254 report','https://www.nossaman.com/newsroom-insights-key-takeaways-from-the-california-public-utilities-commission-sb-254-wildfire-report']},
+
+{id:'pse',d:'2026-12-12',c:['ai','wildfire'],sub:['AI wildfire detection','Fault detection & analytics','Smart grid & metering'],s:'emerging',cf:'confirmed',
+h:'Puget Sound Energy deploys AI sensors on poles to spot wildfire risk',
+sum:'Puget Sound Energy has installed about 1,400 Gridscope sensors that measure vibration, weather, infrared light and electric fields and use AI to alert grid operators. It expects more than 2,000 in western Washington by the end of December 2026. The utility has spent over $200 million on wildfire mitigation in two years and says the devices do not surveil people.',
+why:'Pole-mounted AI sensing is moving from pilots to fleet scale outside California.',
+ro:'Earlier fault detection lowers ignition risk; privacy and data governance need to be handled up front.',
+cons:'AI governance and data-privacy reviews for grid sensing programs; mitigation effectiveness measurement.',
+qs:['How are sensor alerts validated, and what is the false-alarm rate?','Who owns and can access sensor data, and how long is it kept?'],
+src:['KNKX, Dec 12, 2026','https://www.knkx.org/environment/2026-12-12/puget-sound-energy-ai-sensors-protect-grid-prevent-wildfires']},
+
+{id:'ornl',d:'2026-11-01',dl:'2026',c:['ai','wildfire'],sub:['Fault detection & analytics','AI wildfire detection','Predictive maintenance'],s:'emerging',cf:'confirmed',
+h:'ORNL–SCE AI arc-detection tool wins R&D 100 Market Disruptor award',
+sum:'An Oak Ridge National Laboratory tool developed with Southern California Edison detects, classifies and reports abnormal grid conditions that can lead to wildfires, equipment damage and blackouts. It received a special Market Disruptor award in the 2026 R&D 100 Awards.',
+why:'National-lab AI tools give utilities a lower-cost route to advanced fault detection.',
+ro:'Opportunity to license proven tools; integration with legacy protection systems is the hurdle.',
+cons:'Technology selection and implementation support for advanced fault detection.',
+qs:['Which fault-detection technologies has the company tested, and with what results?','How does detection data feed back into vegetation and inspection priorities?'],
+src:['ORNL news','https://www.ornl.gov/news/new-ai-enhanced-tools-detect-electrical-arcing-reduce-wildfires']},
+
+{id:'nypsc',d:'2026-12-11',c:['ai','reg','esg'],sub:['Cyber & OT risk','State PUCs','Governance & risk'],s:'hp',cf:'confirmed',
+h:'New York orders utilities to upgrade encryption and plan for manual operations',
+sum:'On December 11 the New York Public Service Commission directed the state’s utilities to improve cybersecurity, including encryption, and to develop contingency plans to run systems manually. It flagged AI-driven cryptanalysis as a new threat to encryption.',
+why:'A state regulator is now naming AI-enabled attacks in binding orders, a likely model for other PUCs.',
+ro:'Compliance cost and capital for OT upgrades; recoverable in rates if prudent.',
+cons:'OT cybersecurity assessments, manual-operations playbooks and tabletop exercises.',
+qs:['Can the company operate critical substations manually, and when was that last exercised?','What is the plan and budget for post-quantum or upgraded encryption?'],
+src:['Utility Dive, NY PSC cybersecurity order','https://www.utilitydive.com/news/new-york-orders-utilities-to-improve-encryption-develop-manual-operation-p/877366/']},
+
+{id:'cyber',d:'2026-12-19',c:['ai','esg'],sub:['Cyber & OT risk'],s:'watch',cf:'reported',
+h:'Energy cyber incidents abroad and AI-built exploits raise OT risk',
+sum:'Poland’s Tauron reported a cyber incident on December 19 that may have exposed customer data and briefly disabled payments. LG Energy Solution halted 15 plants after a December 6 attack. An August 2026 NSA-led advisory described AI-generated exploitation scripts aimed at Siemens S7 controllers used in U.S. infrastructure. One tracker found no confirmed U.S. or Canadian grid outage from a cyberattack in 2026 through mid-December.',
+why:'Attackers are using AI to scale reconnaissance and exploit writing against operational technology.',
+ro:'IT breaches remain the most common hit; OT compromise is the tail risk insurers price.',
+cons:'Cyber diligence on OT assets and vendors; incident response planning.',
+qs:['Which control systems in the fleet use the PLC models named in recent advisories?','What cyber insurance limits apply to OT-triggered outages?'],
+src:['Security Boulevard, Daily OT Security News Dec 19, 2026','https://securityboulevard.com/2026/12/daily-ot-security-news-december-19-2026/']},
+
+{id:'aigov',d:'2026-09-15',dl:'Sep 2026',c:['ai','esg'],sub:['AI governance','Governance & risk'],s:'emerging',cf:'confirmed',
+h:'AI agents are outpacing governance, cross-industry survey finds',
+sum:'An EY survey found 49% of organizations using agentic AI have not updated governance frameworks to cover its specific risks. The survey is cross-industry, not utility-specific; no utility-specific 2026 survey surfaced in this edition’s search.',
+why:'Utilities are adding AI to field operations and customer service, where failures touch safety and regulated service quality.',
+ro:'Regulators may ask for AI inventories and controls in rate cases; early movers can show prudence.',
+cons:'Responsible-AI frameworks, model risk management and AI inventories tailored to regulated utilities.',
+qs:['Does the company keep an inventory of AI models in operations, with owners and controls?','Which AI uses could affect safety or reliability decisions?'],
+src:['EY newsroom, Sep 2026','https://www.ey.com/en_us/newsroom/2026/09/ey-survey-finds-that-autonomous-ai-implementation-outpaces-oversight-yielding-an-ai-governance-gap']},
+
+{id:'eia',d:'2026-12-08',c:['grid','ai','climate'],sub:['Data center demand','Load growth','T&D investment','Electrification & DSM'],s:'hp',cf:'forecast',
+h:'EIA: residential power prices keep climbing in 2027 even as wholesale prices fall',
+sum:'EIA’s December Short-Term Energy Outlook, released December 8, forecasts residential electricity averaging about 18 cents/kWh in 2026 and 19 cents in 2027. It ties part of the rise to transmission and distribution costs, while wholesale prices this winter are forecast about 6% lower. Homes heating with electricity are expected to spend about 4% more this winter.',
+why:'Affordability is now the main constraint on utility capital plans and data center deals.',
+ro:'Regulators are likelier to cut requested returns or push costs to large loads; utilities with affordability programs gain goodwill.',
+cons:'Affordability and bill-impact analysis in rate cases; investor narrative on capex versus bills.',
+qs:['What is the projected bill increase from the capital plan over five years?','How much of planned T&D spend serves new large loads versus existing customers?'],
+src:['EIA Short-Term Energy Outlook','https://www.eia.gov/outlooks/steo/']},
+
+{id:'txsb6',d:'2026-09-18',dl:'Sep 2026 (reported)',c:['reg','grid','ai'],sub:['State PUCs','Data center demand','Load growth'],s:'watch',cf:'reported',
+h:'Texas large-load rule under SB 6: 75 MW threshold and curtailment duties',
+sum:'Several law-firm summaries report the Texas PUC adopted large-load interconnection standards (16 TAC §25.194) on September 18, 2026; one older source still calls the rule pending, so confirm in Project No. 58481. Reported terms include a 75 MW threshold, security of at least $50,000 per MW, and curtailment of new transmission-level large loads during ERCOT firm load shed.',
+why:'ERCOT is the largest single market for new data centers; its rules are a template for other states.',
+ro:'Clearer costs for developers; curtailment risk changes data center backup power design.',
+cons:'Interconnection and backup-generation permitting advice for data center developers in Texas.',
+qs:['How many ERCOT large-load requests does the company hold, and how many have posted security?','How will curtailment obligations affect on-site generation and air permits?'],
+src:['National Law Review, Texas SB 6 update','https://natlawreview.com/article/texas-senate-bill-6-update-what-data-centers-and-large-load-customers-should-know']},
+
+{id:'storage',d:'2026-12-15',c:['climate','grid'],sub:['Battery storage','Storage & integration','Clean energy transition'],s:'emerging',cf:'confirmed',
+h:'U.S. battery storage sets another quarterly record: 6.7 GW in Q3',
+sum:'The American Clean Power Association and Wood Mackenzie report a record 6.7 GW / 16.2 GWh of storage installed in Q3 2026, and raised their 2026 forecast by 18%. Utility-scale accounted for 5.97 GW, with standalone systems 74% of installations, and more than 8 GW was under construction heading into Q4.',
+why:'Storage is now a core reliability resource, cited in NERC’s winter outlook.',
+ro:'Strong pipeline; fire safety of battery sites and supply-chain rules are the main risks.',
+cons:'Battery site fire-safety, permitting and community engagement work; storage asset diligence.',
+qs:['What fire-safety standard and emergency plan apply to each battery site?','How exposed is the storage pipeline to foreign-supplier restrictions?'],
+src:['American Public Power Association, Q3 storage record','https://www.publicpower.org/periodical/article/us-energy-storage-market-posts-another-record-quarter-with-67-gw-installations']},
+
+{id:'vpp',d:'2026-11-23',dl:'Nov–Dec 2026',c:['grid','climate'],sub:['Microgrids & VPPs','DERs','Electrification & DSM'],s:'emerging',cf:'confirmed',
+h:'Virtual power plants move from pilots to mandates',
+sum:'New Jersey’s BPU ordered four utilities to run an opt-in virtual power plant program, with launch reported for October 2027. In Michigan, DTE Energy and sonnen plan the state’s first residential VPP pilot at an Ann Arbor net-zero community, with enrollment in the coming weeks (reported Dec 15). The new federal permitting law adds a federal market-access path for aggregated DERs.',
+why:'VPPs offer peak capacity faster and cheaper than new plants, relevant to PJM’s capacity squeeze.',
+ro:'Utilities that run VPPs well can defer capex; those that resist may face mandates.',
+cons:'DER program design, measurement and verification, and customer data governance.',
+qs:['How many MW of flexible customer load does the company control today?','How are VPP savings shared between customers and shareholders?'],
+src:['Utility Dive, New Jersey VPP order','https://www.utilitydive.com/news/new-jersey-utilities-have-less-than-a-year-to-implement-virtual-power-plant/875482/']},
+
+{id:'doemicro',d:'2026-12-09',c:['grid'],sub:['Microgrids & VPPs','Reliability & resilience','DOE'],s:'stable',cf:'confirmed',
+h:'DOE selects 10 rural microgrid projects in six states',
+sum:'DOE’s Office of Electricity announced support for 10 rural microgrid projects across six states to lower energy costs and improve reliability. Project details were not in the search results; see DOE’s announcement.',
+why:'Federal support for microgrids aids resilience in remote and fire-prone areas.',
+ro:'Co-op and rural utility opportunity; small scale nationally.',
+cons:'Microgrid feasibility and grant application support.',
+qs:['Which feeders would benefit from islanding capability during PSPS events?','Is the company pursuing federal grants for resilience projects?'],
+src:['DOE Office of Electricity news','https://www.energy.gov/oe/listings/news-and-highlights']},
+
+{id:'doetx',d:'2026-11-30',c:['grid','reg'],sub:['T&D investment','DOE'],s:'watch',cf:'confirmed',
+h:'DOE drops three proposed transmission corridors; backs Wyoming HVDC line',
+sum:'A November 30 Federal Register notice says DOE will not move forward with three National Interest Electric Transmission Corridors proposed in December 2024. Separately, on November 17 DOE’s Loan Programs Office offered a conditional commitment of up to $2.8 billion for Grid United’s Wyoming Intertie HVDC line.',
+why:'Signals a project-by-project federal approach to transmission rather than broad corridor designations.',
+ro:'Merchant HVDC developers gain; interregional planning relies more on the new permitting law and FERC rules.',
+cons:'Transmission siting and federal financing advisory.',
+qs:['Which transmission projects in the plan depended on corridor designation?','Is the company positioned to take service from new merchant lines?'],
+src:['Federal Register notice, Nov 30, 2026','https://www.govinfo.gov/content/pkg/FR-2026-11-30/pdf/2026-24195.pdf']},
+
+{id:'capex',d:'2026-11-10',dl:'Nov 2026 (EEI conference)',c:['grid'],sub:['T&D investment','Load growth','Aging assets'],s:'stable',cf:'forecast',
+h:'Utility capital spending heads to new records',
+sum:'Edison Electric Institute estimates put investor-owned utility capital spending at about $1.4 trillion for 2026–2030, per secondary coverage. S&P Global Ratings expects North American electric, gas and water utility capex above $350 billion in 2027, a broader scope. Data center growth and elevated capex dominated discussion at the EEI financial conference.',
+why:'Record capex drives rate base growth and also the affordability backlash.',
+ro:'Equity issuance and credit metrics are under strain; execution and supply chain are bottlenecks.',
+cons:'Capital program assurance, supply-chain risk and construction safety oversight.',
+qs:['What share of capex is customer-driven versus discretionary?','How is the company financing the plan without diluting equity or weakening credit?'],
+src:['S&P Global Ratings, EEI conference insights','https://www.spglobal.com/ratings/en/regulatory/article/eei-conference-insights-blue-wave-data-center-expansion-and-elevated-capital-expenditure-dominate-industry-dialogue-s101718447']},
+
+{id:'epaghg',d:'2026-11-16',c:['climate','reg','esg'],sub:['EPA','GHG & decarbonization','Air & water'],s:'watch',cf:'confirmed',
+h:'EPA power plant carbon repeal took effect Nov 16; broader repeal still proposed',
+sum:'EPA’s final rule partially repealing the 2024 carbon standards for fossil power plants took effect November 16, 2026, removing the emission guidelines for existing steam units. A supplemental proposal to rescind EPA’s underlying 2015 findings for power plant GHG regulation remains a proposal. The 2009 endangerment finding repeal (February 2026) is being challenged in the D.C. Circuit.',
+why:'Federal carbon limits on existing plants are gone for now, but litigation and state rules keep regulatory risk alive.',
+ro:'Lower near-term compliance cost; stranded-asset and reputational risk if rules return under a later administration.',
+cons:'Regulatory scenario planning and decarbonization target reviews that do not rely on federal mandates.',
+qs:['Has the company changed retirement dates or emissions targets since the repeal?','How would the plan change if federal limits are reinstated after litigation?'],
+src:['Harvard EELP regulatory tracker','https://eelp.law.harvard.edu/tracker/epa-finalized-power-plant-ghg-rule-repeal-and-proposed-broader-deregulation/']},
+
+{id:'sb253',d:'2026-11-10',c:['esg','climate'],sub:['Climate disclosure','Scope 1-3 emissions','State legislation'],s:'hp',cf:'confirmed',
+h:'First California Scope 1 and 2 reports were due Nov 10; Scope 3 and SB 261 in doubt',
+sum:'CARB’s regulation confirmed November 10, 2026 as the first SB 253 deadline for Scope 1 and 2 emissions, with first-year enforcement flexibility. Coverage reports the Ninth Circuit declined on November 9 to block the Scope 1 and 2 requirements but found the Scope 3 requirement and SB 261 climate-risk reports likely violate the First Amendment. Limited assurance on Scope 1 and 2 is required annually.',
+why:'Most large utilities and their suppliers operating in California now file audited-style emissions data.',
+ro:'Data quality and assurance gaps are now visible to investors; Scope 3 relief cuts near-term burden.',
+cons:'GHG inventory assurance readiness, controls over emissions data and supplier data programs.',
+qs:['Who provided limited assurance on the company’s Scope 1 and 2 figures, and were there findings?','How would the company report Scope 3 if the requirement survives?'],
+src:['Sullivan & Cromwell, CARB initial regulation memo','https://www.sullcrom.com/insights/memo/2026/October/CARB-Initial-Regulation-Confirms-November-10-Reporting-Deadline']},
+
+{id:'sec',d:'2026-05-08',dl:'May 2026 (unchanged)',c:['esg','reg'],sub:['SEC','Climate disclosure'],s:'stable',cf:'proposed',
+h:'SEC climate disclosure rule heading for rescission',
+sum:'The SEC sent a proposal to rescind its 2024 climate disclosure rule for review in May 2026 and told the Eighth Circuit it will not renew its defense. The rule has been stayed and never took effect. Petitioners have moved to vacate it; no ruling surfaced in this edition’s search.',
+why:'Federal climate disclosure is off the table; state laws and investor requests now set the bar.',
+ro:'Lower federal burden; inconsistent state and international requirements persist.',
+cons:'Disclosure strategy aligned to California and voluntary frameworks.',
+qs:['Which climate disclosure frameworks does the company follow voluntarily?','How are climate risks reflected in risk factors without a federal rule?'],
+src:['Ballotpedia News, SEC moves to rescind climate rule','https://news.ballotpedia.org/2026/05/19/sec-moves-to-rescind-2024-climate-disclosure-rule-2/']},
+
+{id:'ccr',d:'2026-02-10',dl:'Feb 2026 → deadline Feb 9, 2027',c:['esg','reg'],sub:['Hazmat & waste','Legacy liabilities','EPA','Air & water'],s:'watch',cf:'confirmed',
+h:'Coal ash and wastewater deadlines: Feb 9, 2027 CCR milestones; 2034 date proposed',
+sum:'A February 2026 final rule moved CCR website and facility evaluation deadlines for coal ash management units to February 9, 2027. A May 2026 proposal would push zero-discharge compliance for certain steam electric wastewater streams to December 31, 2034; it has not been confirmed final. An April 2026 proposal would make broader CCR amendments.',
+why:'Coal ash is the largest legacy environmental liability on many utility balance sheets.',
+ro:'More time lowers near-term cost, but evaluations due in 2027 may reveal new units and groundwater issues.',
+cons:'CCR unit evaluations, groundwater monitoring review and environmental liability estimates in deals.',
+qs:['How many legacy CCR units and management units does the company have, and what are the closure cost estimates?','Are there groundwater exceedances at any site, and what is the corrective action plan?'],
+src:['Federal Register summary via Justia, Feb 10, 2026','https://regulations.justia.com/regulations/fedreg/2026/02/10/2026-02599.html']},
+
+{id:'pfas',d:'2026-05-20',dl:'May 2026 (proposed)',c:['esg','climate'],sub:['Water','Air & water','EPA','Hazmat & waste'],s:'watch',cf:'proposed',
+h:'PFAS drinking water: EPA proposed a 2031 extension and rescission of four limits',
+sum:'In May 2026 EPA proposed keeping the 4 ppt limits for PFOA and PFOS but letting qualifying water systems extend compliance from April 2029 to April 2031. A separate proposal would rescind limits for PFHxS, PFNA, HFPO-DA and mixtures. No final action surfaced in this edition’s search.',
+why:'Water utilities face large treatment capex either way; timing is the variable.',
+ro:'Delay eases near-term rates; utilities that wait risk tight schedules if the extension is not granted.',
+cons:'PFAS treatment planning, funding strategy and diligence on water utility acquisitions.',
+qs:['Which systems exceed PFOA/PFOS limits, and what is the treatment cost?','Will the company apply for the extension, and on what basis?'],
+src:['EPA, proposed PFOA and PFOS compliance extension rule','https://www.epa.gov/sdwa/proposed-pfoa-and-pfos-compliance-extension-rule']},
+
+{id:'osha',d:'2026-07-01',dl:'2026 (stalled)',c:['esg'],sub:['Worker & contractor safety'],s:'watch',cf:'proposed',
+h:'OSHA heat rule still not final; enforcement continues under general duty',
+sum:'OSHA’s heat injury and illness prevention rule, proposed in August 2024, is still not final. Sources disagree on the regulatory agenda date and on whether the heat National Emphasis Program was renewed in April 2026. OSHA can still cite heat hazards under the General Duty Clause, and several states have their own standards.',
+why:'Line workers and vegetation crews face rising heat exposure and are often contractors.',
+ro:'Contractor safety failures carry both injury and reputational risk.',
+cons:'Heat illness programs, contractor safety management and safety culture reviews.',
+qs:['What heat illness prevention program covers employees and contractors?','How is contractor safety performance measured and tied to contracts?'],
+src:['Ogletree, OSHA heat program and standard','https://ogletree.com/insights-resources/blog-posts/oshas-heat-program-to-expire-while-heat-standard-stalls/']},
+
+{id:'awk',d:'2026-12-16',c:['esg','reg'],sub:['State PUCs','Water','Governance & risk'],s:'watch',cf:'confirmed',
+h:'New Jersey approves American Water–Essential Utilities merger',
+sum:'The New Jersey Board of Public Utilities approved the all-stock merger of American Water and Essential Utilities on December 16, 2026, the fifth favorable regulatory action. The companies expect to close by the end of Q1 2027 pending remaining state approvals.',
+why:'Creates the largest U.S. water and wastewater platform and a test of regulatory appetite for utility consolidation.',
+ro:'Scale for PFAS and infrastructure spending; merger conditions may limit rate flexibility.',
+cons:'Integration, environmental compliance harmonization and PFAS liability diligence.',
+qs:['What merger conditions did regulators impose, and what do they cost?','How will PFAS compliance be funded across the combined systems?'],
+src:['Investing.com, NJ regulator approves merger','https://www.investing.com/news/company-news/nj-regulator-approves-american-water-and-essential-utilities-merger-93CH-5091004']}
+];
+
+const AHEAD = [
+['2026-12-22','PJM 2029/30 capacity auction results posted (after 4 p.m. ET)','pjm','Scheduled'],
+['2026-12-31','SCE Eaton Fire compensation claim deadline','eaton','Scheduled'],
+['2026-12-31','NERC deadline to file computational load standards and registration criteria','nercclo','Scheduled'],
+['2027-01-07','Eaton Fire wrongful death and injury lawsuit filing deadline','eaton','Scheduled'],
+['2027-01-12','Next EIA Short-Term Energy Outlook','eia','Scheduled'],
+['2027-02-09','CCR website and facility evaluation deadlines','ccr','Final rule'],
+['2027-03-01','NERC informational filing on further data center standards (one source says Mar 31)','nercclo','Scheduled'],
+['2027-03-03','About: CPUC flexible connection advice letters due (90 days after Dec 3 vote)','cpuc1203','Estimated'],
+['2027-03-08','First Eaton Fire bellwether trial','eaton','Scheduled'],
+['2027-03-31','Expected close of American Water–Essential Utilities merger','awk','Expected'],
+['2027-06-01','About: BAAJA filings due for DER market access and FERC transmission planning','baaja','Estimated'],
+['2027-10-01','New Jersey utilities’ VPP program launch deadline (reported)','vpp','Reported'],
+['TBD','Oregon Supreme Court ruling in PacifiCorp James class action','pacificorp','Pending'],
+['TBD','FERC action on NERC data center standards and RTO large-load filings','fercll','Pending'],
+['2027 session','California and Oregon wildfire liability reform debates','sb254','Anticipated']
+];
+
+const RISKS = [
+['Wildfire liability outrunning funds','Eaton claims, PacifiCorp losses and a $5.6B survivor shortfall claim keep strict liability the top valuation risk in the West.',['eaton','pacificorp','ufa']],
+['Affordability backlash','Retail prices rise into 2027 while capex hits records; regulators are trimming plans such as PG&E undergrounding.',['eia','spd37','capex']],
+['Large-load cost shifting','FERC, Texas and PJM are deciding who pays for data center grid upgrades; stranded-cost risk if load does not show up.',['fercll','txsb6','pjm']],
+['AI-enabled cyber threats to OT','Regulators now name AI cryptanalysis and AI-built exploits; manual operation capability is back on the agenda.',['nypsc','cyber']],
+['Winter peaks in the Southeast','Carolinas flagged at elevated risk; DOE emergency orders already issued for Duke and PJM.',['doe202c','nercwra']],
+['Regulatory whiplash','Federal GHG, disclosure and PFAS rules are being rolled back in court-contested steps while states tighten.',['epaghg','sb253','pfas']]
+];
+const OPPS = [
+['Faster permitting','BAAJA compresses federal reviews and orders FERC rules on transmission planning and DER markets.',['baaja']],
+['Grid-edge flexibility','VPP mandates and federal DER access give utilities cheaper peak capacity than new plants.',['vpp','doemicro']],
+['Storage at scale','Record installations and rising forecasts; batteries now count in winter reliability.',['storage','nercwra']],
+['AI for wildfire and assets','Pole-mounted AI sensing and national-lab fault detection are scaling.',['pse','ornl']],
+['Transmission build-out','Record T&D capex, merchant HVDC financing and new planning rules.',['capex','doetx']]
+];
+
+const DQ = [
+['ESG due diligence issues to watch','Strict wildfire liability, coal ash closure liabilities, PFAS treatment costs, and the quality of newly assured Scope 1 and 2 data.',['eaton','ccr','pfas','sb253'],['Is there an independent review of the wildfire mitigation plan’s risk reduction?','What environmental reserves exist for CCR and PFAS, and how were they estimated?','Who assured the GHG inventory, and were there exceptions?']],
+['Emerging EHS risks for utility assets','Heat stress on field crews, battery site fire safety, emergency generator emissions, and idle lines left energized.',['osha','storage','doe202c','eaton'],['How are idle or out-of-service lines identified and de-energized?','What is the battery fire incident response plan, and has it been exercised with local fire services?','What are recordable injury trends for contractors versus employees?']],
+['Liabilities that can move enterprise value','Pending court rulings (James, Eaton bellwethers), Wildfire Fund durability, and data center contract terms that could strand assets.',['pacificorp','eaton','sb254','fercll'],['What is the modeled range of wildfire losses, and how much is uninsured?','What happens to rate base if a large-load customer exits early?']],
+['M&A trends','Water consolidation is advancing (American Water–Essential); capex needs and liability discounts shape utility valuations.',['awk','capex','sb254'],['What regulatory conditions are typical for recent utility mergers?','How does wildfire exposure change the buyer universe for Western assets?']],
+['Operational and technology investments','AI sensors, fault detection, undergrounding versus covered conductor, VPPs and OT security.',['pse','ornl','pgeug','vpp','nypsc'],['How is the return on wildfire technology measured?','What is the OT security maturity score and remediation budget?']],
+['New service offerings for consultants','NERC registration for data centers, AI governance for utilities, CCR and PFAS liability estimation, SB 253 assurance readiness, BAAJA permitting strategy.',['nercclo','aigov','ccr','sb253','baaja'],['Which of these needs does the client lack in-house?','Which regulatory deadlines in the next 12 months create demand?']]
+];
+
+const TAKE = [
+['What is happening in utilities?','Demand growth from data centers meets record capex and rising bills. Washington just passed a permitting overhaul, and the cost-allocation fights are now in FERC, PJM and state commissions.'],
+['Biggest wildfire and operational risks?','Liability: Eaton deadlines at year-end, PacifiCorp’s pending Oregon Supreme Court ruling, and a fight over unpaid PG&E victim compensation. Operationally, winter peaks in the Carolinas and OT cyber risk.'],
+['How is AI changing operations?','AI is moving into the field (pole sensors, arc detection) and into load forecasts, while regulators start naming AI-enabled cyber threats. Governance is lagging adoption.'],
+['Regulatory changes to know?','BAAJA (signed Dec 3), FERC large-load dockets, NERC’s first data center standards (due Dec 31), CPUC undergrounding cost tests, and federal rollbacks of carbon, disclosure and PFAS rules.'],
+['Sustainability topics gaining momentum?','State climate disclosure (first SB 253 reports), battery storage at record pace, VPPs, and water stress tied to data centers and PFAS.'],
+['What should executives and investors watch?','PJM results Dec 22, affordability politics, whether California and Oregon reform liability in 2027, and contract protections in data center deals.'],
+['Opportunities for ESG and EHS consultants?','Data center NERC compliance, utility AI governance, GHG assurance readiness, coal ash and PFAS liability estimates, battery safety, and contractor heat-safety programs.']
+];
+
+const FIGS = [
+['400 mi','PG&E undergrounding in 2026, a record; 307 planned for 2027','pgeug'],
+['~$750M','Paid by SCE to 5,300+ Eaton Fire claimants so far','eaton'],
+['$337.83','PJM capacity price cap per MW-day for 2029/30; results Dec 22','pjm'],
+['18→19¢','EIA residential price per kWh, 2026 to 2027 (forecast)','eia'],
+['6.7 GW','U.S. storage installed in Q3 2026, a quarterly record','storage'],
+['$2.85B','PacifiCorp’s estimated probable wildfire losses to date','pacificorp']
+];
+
+/* state */
+const LS = k => { try { return JSON.parse(localStorage.getItem('uit_'+k)) } catch(e) { return null } };
+const SV = (k,v) => { try { localStorage.setItem('uit_'+k, JSON.stringify(v)) } catch(e) {} };
+let stars = new Set(LS('stars') || []);
+let topics = new Set(LS('topics') || []);
+let seen = new Set(LS('seen') || []);
+let f = Object.assign({cyc:'monthly', st:'all', cf:'all', q:''}, LS('filters') || {});
+f.q = '';
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const byId = Object.fromEntries(I.map(x => [x.id, x]));
+const dnum = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d||1) };
+const age = x => Math.round((dnum(ED) - dnum(x.d)) / 864e5);
+const isNew = x => age(x) <= 6;
+const fmt = s => { if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return s; return dnum(s).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}) };
+const dateOf = x => x.dl || fmt(x.d);
+const CYC = {daily:3, weekly:7, monthly:9999};
+const sortI = a => a.slice().sort((p,q) => q.d.localeCompare(p.d));
+const rank = {hp:0,watch:1,emerging:2,stable:3};
+
+function pass(x){
+  if (age(x) > CYC[f.cyc]) return false;
+  if (f.st !== 'all' && x.s !== f.st) return false;
+  if (f.cf !== 'all' && x.cf !== f.cf) return false;
+  if (f.q) {
+    const hay = [x.h,x.sum,x.why,x.ro,x.cons,x.src[0],x.sub.join(' '),x.qs.join(' '),x.c.map(c=>CATS[c].n).join(' ')].join(' ').toLowerCase();
+    if (!f.q.toLowerCase().split(/\s+/).every(w => hay.includes(w))) return false;
+  }
+  return true;
+}
+
+const pill = s => `<span class="pill s-${s}">${ST[s]}</span>`;
+const cft = c => `<span class="tag c-${c}">${CF[c]}</span>`;
+
+function card(x){
+  const on = stars.has(x.id);
+  return `<article class="card" id="i-${x.id}" data-id="${x.id}">
+    <div class="meta">${pill(x.s)}${cft(x.cf)}${isNew(x)?'<span class="new">New</span>':'<span>Carried over · still material</span>'}${seen.has(x.id)?'':'<span class="dot" title="Not opened yet"></span>'}<span class="mono">${esc(dateOf(x))}</span><span>${x.c.map(c=>esc(CATS[c].n)).join(' · ')}</span></div>
+    <h3>${esc(x.h)}</h3>
+    <p class="sum">${esc(x.sum)}</p>
+    <details data-id="${x.id}"><summary>Full brief and diligence questions</summary>
+      <div class="brief">
+        <div><h5>Why it matters</h5><p>${esc(x.why)}</p></div>
+        <div><h5>Risk / opportunity</h5><p>${esc(x.ro)}</p></div>
+        <div><h5>Consulting relevance</h5><p>${esc(x.cons)}</p></div>
+        <div><h5>Diligence questions</h5><ul>${x.qs.map(q=>`<li>${esc(q)}</li>`).join('')}</ul></div>
+        <div><h5>Subtopics</h5><p>${x.sub.map(esc).join(', ')}</p></div>
+      </div>
+    </details>
+    <div class="foot"><span>Source: <a href="${esc(x.src[1])}" target="_blank" rel="noopener">${esc(x.src[0])}</a></span>
+      <span style="display:flex;gap:8px;align-items:center"><a href="${esc(x.src[1])}" target="_blank" rel="noopener">Read more ↗</a>
+      <button class="star" data-star="${x.id}" aria-pressed="${on}">${on?'★ Saved':'☆ Save'}</button></span></div>
+  </article>`;
+}
+
+function filterBar(showCyc=true){
+  const seg = (k, opts) => `<div class="seg" role="group">${opts.map(([v,l])=>`<button data-f="${k}" data-v="${v}" aria-pressed="${f[k]===v}">${l}</button>`).join('')}</div>`;
+  return `<div class="bar">
+    ${showCyc?seg('cyc',[['daily','Daily · 72h'],['weekly','Weekly · 7d'],['monthly','Monthly · all material']]):''}
+    <label class="sub" for="fst">Status</label><select id="fst" data-sel="st"><option value="all">All statuses</option>${Object.entries(ST).map(([k,v])=>`<option value="${k}" ${f.st===k?'selected':''}>${v}</option>`).join('')}</select>
+    <label class="sub" for="fcf">Firmness</label><select id="fcf" data-sel="cf"><option value="all">All</option>${Object.entries(CF).map(([k,v])=>`<option value="${k}" ${f.cf===k?'selected':''}>${v}</option>`).join('')}</select>
+    <button class="btn" id="markall">Mark all read</button>
+  </div>`;
+}
+
+function list(items, emptyMsg){
+  const r = sortI(items.filter(pass));
+  if (!r.length) return `<div class="empty">${emptyMsg || 'Nothing matches these filters. Try the Monthly cycle or clear the search.'}</div>`;
+  return `<div class="cards">${r.map(card).join('')}</div>`;
+}
+
+function coverage(cat){
+  const subs = CATS[cat].subs;
+  const items = I.filter(x => x.c.includes(cat));
+  return `<div class="cover" aria-label="Subtopic coverage">${subs.map(s => {
+    const n = items.filter(x => x.sub.includes(s)).length;
+    return `<span class="${n?'':'none'}">${esc(s)}${n?' · '+n:' · nothing material'}</span>`;
+  }).join('')}</div>`;
+}
+
+function overview(){
+  const top5 = ['baaja','pjm','eaton','fercll','nypsc'].map(id=>byId[id]);
+  const reg = sortI(I.filter(x => x.c.includes('reg'))).slice(0,7);
+  const catRows = Object.entries(CATS).map(([k,c]) => {
+    const n = I.filter(x => x.c.includes(k)).length, nn = I.filter(x => x.c.includes(k) && isNew(x)).length;
+    const col = {hp:'var(--hp)',watch:'var(--watch)',emerging:'var(--blue)',stable:'var(--green)'}[c.s];
+    return `<a class="prow" href="#${k}"><span><b>${esc(c.n)}</b><small>${esc(c.why)}</small></span>
+      <span class="meter" role="img" aria-label="Pressure ${c.lvl} of 100"><i style="width:${c.lvl}%;background:${col}"></i></span>
+      <span style="text-align:right">${pill(c.s)}<br><span class="trend">${esc(c.t)} · ${nn} new / ${n}</span></span></a>`;
+  }).join('');
+  return `
+  <div class="hero">
+    <div><div class="take">
+      <p class="sub">Weekly takeaway · Dec 14–20, 2026</p>
+      <h2>The load boom’s bill is coming due, and wildfire liability is still the West’s biggest valuation risk</h2>
+      <p>Congress passed the largest permitting overhaul in decades, but the near-term story is cost: PJM capacity results land Dec 22, EIA sees residential prices rising into 2027, and FERC, NERC and Texas are deciding who pays to connect data centers.</p>
+      <p>In wildfire, the calendar matters: SCE’s Eaton claims close Dec 31 and injury suits are due Jan 7, while regulators in California and Oregon test how much mitigation and liability customers should carry.</p>
+      <p class="sub">Why it matters: valuation in 2027 hinges on affordability politics and on whether states reform strict liability.</p>
+    </div>
+    <div style="margin-top:22px"><h3>Key figures this week</h3>
+      <div class="figs">${FIGS.map(([n,l,id])=>`<div class="fig"><strong>${esc(n)}</strong><span>${esc(l)}</span><a href="#" data-go="${id}">Brief →</a></div>`).join('')}</div></div>
+    </div>
+    <div>
+      <h3>Industry pulse</h3>
+      <div class="pulse">${catRows}</div>
+      <div class="legend" style="margin-top:8px">Bar shows editorial pressure score. ${pill('hp')}${pill('watch')}${pill('emerging')}${pill('stable')}</div>
+    </div>
+  </div>
+
+  <section class="grid g2">
+    <div class="panel"><h3>Top 5 headlines</h3>
+      <ol class="heads">${top5.map((x,i)=>`<li><span>${i+1}</span><div><button class="hl" data-go="${x.id}">${esc(x.h)}</button>
+        <div class="meta">${pill(x.s)}${cft(x.cf)}<span class="mono">${esc(dateOf(x))}</span><a href="${esc(x.src[1])}" target="_blank" rel="noopener">Read more ↗</a></div></div></li>`).join('')}</ol>
+    </div>
+    <div class="panel"><h3>What’s ahead</h3>
+      <div class="tl">${AHEAD.map(([d,t,id,k])=>`<div><b>${esc(/^\d{4}-/.test(d)?fmt(d).replace(/, 2026/,''):d)}</b><span><a href="#" data-go="${id}">${esc(t)}</a> <em>· ${esc(k)}</em></span></div>`).join('')}</div>
+    </div>
+  </section>
+
+  <section class="grid g2">
+    <div class="panel"><h3>Emerging risks</h3><ul class="plain">${RISKS.map(([t,d,ids])=>`<li><b>${esc(t)}</b><p>${esc(d)}</p><div class="refs">${ids.map(id=>`<button data-go="${id}">${esc(byId[id].h.slice(0,48))}…</button>`).join('')}</div></li>`).join('')}</ul></div>
+    <div class="panel"><h3>Emerging opportunities</h3><ul class="plain">${OPPS.map(([t,d,ids])=>`<li><b>${esc(t)}</b><p>${esc(d)}</p><div class="refs">${ids.map(id=>`<button data-go="${id}">${esc(byId[id].h.slice(0,48))}…</button>`).join('')}</div></li>`).join('')}</ul></div>
+  </section>
+
+  <section class="panel"><h3>Regulatory watch</h3>
+    <ul class="plain">${reg.map(x=>`<li><div class="meta">${pill(x.s)}${cft(x.cf)}<span class="mono">${esc(dateOf(x))}</span></div><button class="hl" data-go="${x.id}">${esc(x.h)}</button></li>`).join('')}</ul>
+    <p class="note" style="margin-top:10px"><a href="#regulatory">All regulatory briefs →</a></p>
+  </section>
+
+  <section><h2 style="font-size:28px">Key takeaways</h2><p class="sub" style="margin-bottom:12px">The five-minute version, by question.</p>
+    <div class="kt">${TAKE.map(([q,a])=>`<div><h4>${esc(q)}</h4><p>${esc(a)}</p></div>`).join('')}</div>
+  </section>`;
+}
+
+function catView(k){
+  const c = CATS[k];
+  return `<h2>${esc(c.n)}</h2><p class="lede">${esc(c.why)}.</p>
+    <div class="meta">${pill(c.s)}<span class="trend">${esc(c.t)}</span></div>
+    ${coverage(k)}
+    ${filterBar()}
+    ${list(I.filter(x=>x.c.includes(k)))}`;
+}
+
+function diligence(){
+  return `<h2>Consulting opportunities & diligence watch</h2>
+    <p class="lede">Where this edition’s developments turn into ESG, EHS, operational risk and transaction questions. Every brief also carries its own diligence questions.</p>
+    <div class="dq" style="margin-top:18px">${DQ.map(([t,d,ids,qs])=>`<div class="panel"><h3>${esc(t)}</h3><p style="margin:0">${esc(d)}</p>
+      <ol>${qs.map(q=>`<li>${esc(q)}</li>`).join('')}</ol>
+      <div class="refs">${ids.map(id=>`<button data-go="${id}">${esc(byId[id].h.slice(0,52))}…</button>`).join('')}</div></div>`).join('')}</div>
+    <section><h3>Questions by development</h3>
+      <div class="cards">${sortI(I).sort((a,b)=>rank[a.s]-rank[b.s]).map(x=>`<div class="card"><div class="meta">${pill(x.s)}<span class="mono">${esc(dateOf(x))}</span></div>
+        <button class="hl" data-go="${x.id}">${esc(x.h)}</button><ol style="margin:8px 0 0;padding-left:20px;font-size:15px">${x.qs.map(q=>`<li>${esc(q)}</li>`).join('')}</ol></div>`).join('')}</div>
+    </section>`;
+}
+
+function watch(){
+  const allSubs = [...new Set(Object.values(CATS).flatMap(c=>c.subs))];
+  const starred = I.filter(x=>stars.has(x.id));
+  const matched = I.filter(x=>!stars.has(x.id) && x.sub.some(s=>topics.has(s)));
+  return `<h2>Watchlist</h2>
+    <p class="lede">Save briefs with the star, and pick topics to follow. Saved in this browser.</p>
+    <section style="margin-top:16px"><h3>Watched topics</h3>
+      <div class="chips">${allSubs.map(s=>`<button class="chip" data-topic="${esc(s)}" aria-pressed="${topics.has(s)}">${esc(s)}</button>`).join('')}</div></section>
+    <section><h3>Saved briefs (${starred.length})</h3>${starred.length?`<div class="cards">${sortI(starred).map(card).join('')}</div>`:'<div class="empty">No saved briefs yet. Use ☆ Save on any brief.</div>'}</section>
+    <section><h3>Briefs on watched topics (${matched.length})</h3>${matched.length?`<div class="cards">${sortI(matched).map(card).join('')}</div>`:'<div class="empty">Pick topics above to collect matching briefs here.</div>'}</section>`;
+}
+
+function searchView(){
+  return `<h2>Search: “${esc(f.q)}”</h2>${filterBar()}${list(I)}`;
+}
+
+const ROUTES = [['overview','Overview',null],['wildfire','Wildfire','wildfire'],['ai','AI & tech','ai'],['climate','Climate','climate'],['regulatory','Regulatory','reg'],['grid','Grid','grid'],['esg','ESG / EHS','esg'],['diligence','Diligence',null],['watchlist','Watchlist',null]];
+const view = document.getElementById('view'), nav = document.getElementById('nav'), q = document.getElementById('q');
+
+function route(){ const h = location.hash.slice(1); return ROUTES.some(r=>r[0]===h) ? h : 'overview' }
+
+function render(){
+  const r = route();
+  nav.innerHTML = ROUTES.map(([id,l,c])=>{
+    let n = c ? I.filter(x=>x.c.includes(c) && isNew(x)).length : id==='watchlist' ? stars.size : null;
+    return `<a href="#${id}" ${r===id&&!f.q?'aria-current="page"':''}>${l}${n?`<span class="n">${n}</span>`:''}</a>`;
+  }).join('');
+  if (f.q) view.innerHTML = searchView();
+  else if (r==='overview') view.innerHTML = overview();
+  else if (r==='diligence') view.innerHTML = diligence();
+  else if (r==='watchlist') view.innerHTML = watch();
+  else view.innerHTML = catView(ROUTES.find(x=>x[0]===r)[2]);
+  SV('filters', {cyc:f.cyc, st:f.st, cf:f.cf});
+  if (pending) reveal();
+}
+
+function go(id){
+  const x = byId[id]; if (!x) return;
+  f.q = ''; q.value = ''; f.cyc = 'monthly'; f.st = 'all'; f.cf = 'all';
+  const key = ROUTES.find(r=>r[2]===x.c[0])[0];
+  pending = id;
+  if (location.hash.slice(1) !== key) location.hash = key; else render();
+}
+let pending = null;
+function reveal(){
+  const id = pending; pending = null;
+  requestAnimationFrame(()=>{ const el = document.getElementById('i-'+id); if (el){ el.querySelector('details').open = true; markSeen(id); el.scrollIntoView({block:'start'}); el.style.borderColor='var(--green)'; } });
+}
+
+function markSeen(id){ if (!seen.has(id)){ seen.add(id); SV('seen',[...seen]); const d = document.querySelector(`#i-${id} .dot`); if (d) d.remove(); } }
+
+addEventListener('hashchange', ()=>{ f.q=''; q.value=''; if (!pending) scrollTo(0,0); render(); });
+q.addEventListener('input', ()=>{ f.q = q.value.trim(); render(); });
+view.addEventListener('click', e=>{
+  const t = e.target.closest('button,a'); if (!t) return;
+  if (t.dataset.go){ e.preventDefault(); go(t.dataset.go); }
+  else if (t.dataset.f){ f[t.dataset.f] = t.dataset.v; render(); }
+  else if (t.dataset.star){ const id=t.dataset.star; stars.has(id)?stars.delete(id):stars.add(id); SV('stars',[...stars]); render(); }
+  else if (t.dataset.topic){ const s=t.dataset.topic; topics.has(s)?topics.delete(s):topics.add(s); SV('topics',[...topics]); render(); }
+  else if (t.id==='markall'){ I.forEach(x=>seen.add(x.id)); SV('seen',[...seen]); render(); }
+  else if (t.closest('.card') && t.tagName==='A' && t.target==='_blank'){ markSeen(t.closest('.card').dataset.id); }
+});
+view.addEventListener('change', e=>{ const s=e.target.dataset.sel; if (s){ f[s]=e.target.value; render(); } });
+view.addEventListener('toggle', e=>{ if (e.target.tagName==='DETAILS' && e.target.open) markSeen(e.target.dataset.id); }, true);
+
+addEventListener('claude:export', e=>e.detail.setRows('#view', I.map(x=>({
+  Headline:x.h, Date:dateOf(x), Category:x.c.map(c=>CATS[c].n).join('; '), Status:ST[x.s], Firmness:CF[x.cf],
+  Summary:x.sum, 'Why it matters':x.why, 'Risk / opportunity':x.ro, 'Consulting relevance':x.cons,
+  'Diligence questions':x.qs.join(' | '), Source:x.src[0], URL:x.src[1], Saved:stars.has(x.id)?'Yes':'No'}))));
+
+render();
+}
+</script>
+</body>
+</html>
