@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PE ESG intelligence</title>
+<meta name="claude:search" content="A private equity ESG intelligence dashboard for ESG and EHS consultants: a curated briefing on sustainability regulation, climate, EHS, social and governance developments affecting PE sponsors and portfolio companies. Users browse tabbed topics, filter by sector, status and obligation, save developments and read a weekly takeaway, a consulting opportunity radar and sector notes. Styled as a calm private-markets terminal in warm white, charcoal, olive, taupe and forest green. Also known as an ESG regulatory tracker, PE sustainability news radar or ESG due diligence briefing.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f3ec,#181714);--panel:light-dark(#fffdf8,#211f1b);--ink:light-dark(#24231f,#ece7dd);--mute:light-dark(#6c655b,#a9a194);
+--line:light-dark(#e2dccf,#36332d);--olive:light-dark(#62632f,#bdbd84);--olivebg:light-dark(#ebe9d8,#2b2b1c);
+--forest:light-dark(#2b5a41,#93c5a5);--forestbg:light-dark(#e1ebe3,#1c3125);--taupe:light-dark(#857a6c,#b3a898);--taupebg:light-dark(#ece5da,#2d2a24);
+--char:light-dark(#2a2926,#ebe6dc);--charink:light-dark(#fbf8f1,#1a1916);--hdr:light-dark(#243b2d,#121d16);--hdrink:#f4f0e6;--hdrmute:#b9c7bb}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--forest);text-underline-offset:2px}
+h1,h2,h3,h4{line-height:1.12;margin:0}
+h2{font-size:clamp(22px,2.4vw,28px);font-weight:700}
+h3{font-size:17px;font-weight:700}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,4vw);padding-right:max(16px,4vw)}
+header{background:var(--hdr);color:var(--hdrink);padding-block:22px 18px}
+header .row{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end;justify-content:space-between}
+header h1{font-size:clamp(28px,4vw,44px);font-weight:800;letter-spacing:-.01em}
+header .sub{color:var(--hdrmute);font-size:15px;margin-top:6px;max-width:62ch}
+.snap{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:var(--hdrmute);margin-top:12px}
+.snap b{color:var(--hdrink);font-weight:600}
+.srch{flex:1 1 300px;max-width:440px}
+.srch label{display:block;font-size:13px;color:var(--hdrmute);margin-bottom:4px}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:8px 12px;width:100%}
+header input{background:#fdfbf6;color:#24231f;border-color:transparent}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--olive);outline-offset:2px}
+button{font:inherit;cursor:pointer}
+.warn{background:#e9d9a8;color:#2a2926;padding:10px 0;font-size:14px}
+nav#tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:2px;overflow-x:auto;scrollbar-width:thin}
+nav a{flex:none;display:flex;align-items:center;gap:6px;min-height:48px;padding:0 12px;color:var(--mute);text-decoration:none;font-size:15px;font-weight:500;border-bottom:3px solid transparent}
+nav a[aria-current=page]{color:var(--ink);border-bottom-color:var(--forest)}
+nav a .n{font-size:12px;background:var(--forestbg);color:var(--forest);border-radius:10px;padding:0 6px;font-weight:600}
+main{padding-block:26px 60px}
+section{margin-bottom:38px}
+.sh{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;justify-content:space-between;margin-bottom:14px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.sh p{color:var(--mute);font-size:14px}
+.lede{font-size:clamp(24px,3vw,34px);font-weight:700;line-height:1.15;max-width:28ch}
+.muted{color:var(--mute)}
+.small{font-size:14px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.pulse{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:860px){.pulse{grid-template-columns:minmax(0,1fr)}}
+.kpi .v{font-size:clamp(28px,3.4vw,38px);font-weight:800;letter-spacing:-.01em;color:var(--forest);line-height:1.05}
+.kpi .l{font-size:14px;margin-top:4px}
+.kpi .s{font-size:13px;color:var(--mute);margin-top:6px}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;border-radius:999px;padding:2px 10px;white-space:nowrap;line-height:1.6}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.s-hp{background:var(--char);color:var(--charink)}
+.s-watch{background:var(--taupebg);color:var(--taupe)}
+.s-emerg{background:var(--olivebg);color:var(--olive)}
+.s-reg{background:var(--forestbg);color:var(--forest)}
+.s-opp{background:var(--forest);color:var(--charink)}
+.s-stable{background:transparent;color:var(--mute);border:1px solid var(--line)}
+.tag{font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:1px 7px;white-space:nowrap}
+.new{font-size:12px;font-weight:700;color:var(--charink);background:var(--olive);border-radius:4px;padding:1px 6px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.it{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.it .top{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.it .top .sp{flex:1}
+.it summary{list-style:none;cursor:pointer;margin-top:8px}
+.it summary::-webkit-details-marker{display:none}
+.it summary h3{font-size:17px}
+.it summary .sum{margin-top:6px;font-size:15px}
+.it summary .more{display:inline-block;margin-top:8px;font-size:14px;color:var(--forest);font-weight:600}
+.it details[open] .more{display:none}
+.it dl{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:8px 16px;margin:14px 0 0;font-size:15px}
+.it dt{color:var(--mute);font-size:14px}
+.it dd{margin:0}
+@media(max-width:560px){.it dl{grid-template-columns:minmax(0,1fr)}.it dt{margin-top:6px}}
+.star,.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;min-height:40px;min-width:40px;padding:4px 10px;font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.star[aria-pressed=true]{background:var(--forest);border-color:var(--forest);color:var(--charink)}
+.btn.pri{background:var(--forest);border-color:var(--forest);color:var(--charink)}
+.star svg{width:16px;height:16px}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin-bottom:12px}
+.filters label{font-size:13px;color:var(--mute);display:block;margin-bottom:3px}
+.fbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px;font-size:14px;color:var(--mute)}
+.chk{display:flex;align-items:center;gap:8px;min-height:44px;color:var(--ink)}
+.chk input{width:20px;height:20px;min-height:0}
+.list{display:grid;gap:12px}
+.empty{padding:28px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:12px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--bg)}
+td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td a.lnk{font-weight:600}
+.dir{font-weight:700;white-space:nowrap}
+.d-up{color:var(--forest)}.d-down{color:var(--taupe)}.d-pause{color:var(--olive)}
+.bars{display:grid;gap:6px}
+.bar{display:grid;grid-template-columns:3.2em minmax(0,1fr) 2em;gap:8px;align-items:center;font-size:13px;color:var(--mute)}
+.bar .t{height:14px;background:var(--taupebg);border-radius:3px;overflow:hidden}
+.bar .f{height:100%;background:var(--forest)}
+.cols{display:flex;align-items:flex-end;gap:6px;height:150px;padding-top:10px;border-bottom:1px solid var(--line)}
+.cols div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%;font-size:12px;color:var(--mute)}
+.cols i{display:block;width:100%;max-width:34px;background:var(--forest);border-radius:3px 3px 0 0}
+.cols i.cur{background:var(--olive)}
+.colx{display:flex;gap:6px;font-size:12px;color:var(--mute);margin-top:4px}
+.colx span{flex:1;text-align:center}
+.dl{display:grid;gap:0}
+.dl .r{display:grid;grid-template-columns:6.6em minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.dl .r:last-child{border-bottom:0}
+.dl .dd{font-weight:700}
+.dl .cd{font-size:13px;color:var(--mute);white-space:nowrap}
+.mini{display:grid;gap:10px}
+.mini a{color:var(--ink);text-decoration:none;display:block}
+.mini a:hover h4{text-decoration:underline}
+.mini .m{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:3px;font-size:13px;color:var(--mute)}
+.mini h4{font-size:15px;font-weight:600}
+.take{counter-reset:t;display:grid;gap:12px}
+.take li{list-style:none;display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:10px}
+.take li::before{counter-increment:t;content:counter(t);font-weight:800;font-size:22px;color:var(--olive);line-height:1.1}
+.take b{display:block}
+ul.plain{margin:0;padding-left:18px}
+ul.plain li{margin:3px 0}
+.stage{border-top:4px solid var(--forest)}
+.stage.s2{border-top-color:var(--olive)}.stage.s3{border-top-color:var(--taupe)}
+.topic{padding:10px 0;border-bottom:1px solid var(--line)}
+.topic:last-child{border-bottom:0}
+.topic h4{font-size:15px;font-weight:700}
+.topic p{font-size:14px;margin-top:3px}
+.topic .em{color:var(--forest)}
+.mat{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--mute)}
+.mat i{width:18px;height:8px;border-radius:2px;background:var(--taupebg)}
+.mat i.on{background:var(--forest)}
+.rad h3{font-size:16px}
+.rad .f{font-size:14px;margin-top:8px}
+.rad .f b{display:block;font-size:13px;color:var(--mute);font-weight:600}
+.secnav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.pill{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;min-height:40px;padding:4px 14px;font-size:14px}
+.pill[aria-pressed=true]{background:var(--char);color:var(--charink);border-color:var(--char)}
+.tl{display:grid;gap:0}
+.tl .r{display:grid;grid-template-columns:8em minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.tl .w{font-weight:700;color:var(--olive);font-size:14px}
+.tl h4{font-size:15px}
+.tl p{font-size:14px;margin-top:2px}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+footer{border-top:1px solid var(--line);padding-block:24px 40px;font-size:14px;color:var(--mute)}
+footer p+p{margin-top:8px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--char);color:var(--charink);padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:calc(8em + 12px);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:12px}.stack td:empty{display:none}.dl .r{grid-template-columns:5.6em minmax(0,1fr)}.dl .cd{grid-column:2}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="row">
+      <div>
+        <h1>PE ESG intelligence</h1>
+        <p class="sub">Regulation, risk and value-creation signals for private equity sponsors and their portfolio companies, written for ESG and EHS advisers.</p>
+      </div>
+      <div class="srch">
+        <label for="q">Search all developments</label>
+        <input id="q" type="search" placeholder="e.g. PFAS, SFDR, Scope 3, data centers" autocomplete="off">
+      </div>
+    </div>
+    <div class="snap">
+      <span>Snapshot compiled <b>21 Dec 2026</b> from public sources</span>
+      <span>Curated, not auto-refreshing</span>
+      <span id="newcount"></span>
+      <span id="savedcount"></span>
+    </div>
+  </div>
+</header>
+<div id="stale" class="warn" hidden><div class="wrap" id="staletxt"></div></div>
+<nav id="tabs" aria-label="Sections"><div class="wrap scroll" id="tablist"></div></nav>
+<main class="wrap" id="view" tabindex="-1"><p class="muted">Loading the briefing…</p></main>
+<footer>
+  <div class="wrap">
+    <p><b>Research standard.</b> Every development carries a date and a link to its source. Primary sources (regulators, standard setters, firm disclosures) are preferred; law-firm and trade-press summaries are used where the primary text was not reviewed, and conflicts between sources are noted on the item. Each item is labelled as fact, regulatory requirement, proposal, forecast or commentary. Firm-reported sustainability figures are self-reported and are not treated as verified performance.</p>
+    <p><b>Refresh.</b> This page is a point-in-time snapshot. It has no live feed and does not update itself; dates on items are the dates of the developments, and anything after 21 Dec 2026 is not reflected. Ask Claude to research the latest week and republish to refresh it.</p>
+  </div>
+</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const SNAP=new Date(2026,11,21);
+const ST={hp:"High priority",watch:"Watch",emerg:"Emerging trend",reg:"Regulatory change",opp:"Opportunity",stable:"Stable"};
+const CAT={reg:"ESG regulations & reporting",life:"Investment lifecycle",clim:"Climate & decarbonization",ehs:"EHS & operational risk",data:"Data, technology & AI",soc:"Social & human capital",gov:"Governance & responsible investment",firm:"PE firm & portfolio"};
+const SEC={ind:"Industrials & manufacturing",ene:"Energy & utilities",hc:"Healthcare & life sciences",fb:"Food & beverage",cp:"Consumer products",tech:"Technology & data centers",log:"Transportation & logistics",re:"Real estate & infrastructure",bs:"Business services"};
+const ALL=Object.keys(SEC);
+
+/* Every development: d date, t headline, c category, s status, a applies to, o obligation, f fact type, sec sectors, cad cadence */
+const ITEMS=[
+{id:"ca-dec8",d:"2026-12-08",top:1,c:"reg",s:"hp",a:"Both",o:"Mandatory",f:"Regulatory requirement",sec:ALL,cad:"Daily",
+t:"California pauses Scope 3 and SB 261 enforcement, extends first-year reporting relief to 2027",
+sum:"CARB’s 8 Dec enforcement notice says it is not currently enforcing SB 253 Scope 3 reporting or SB 261 climate-risk reports after the Ninth Circuit ruling. For 2027 it will again accept Scope 1 and 2 disclosures without limited assurance, and it is drafting further rules for 2027 onward. This is enforcement discretion, not a change to the statute.",
+why:"Scope 1 and 2 reporting is now the durable California obligation for large US portfolio companies. Scope 3 and climate-risk reports are paused, not repealed, and could return depending on further court proceedings.",
+inv:"Low marginal cost for companies with an inventory in place. Missing a filing risks investigation and penalties, and a gap is a diligence finding at exit.",
+reg:"SB 253 covers US entities with more than $1bn in annual revenue doing business in California. CARB says not submitting either a report or the permitted statement may lead to enforcement. Assurance phasing remains in the statute.",
+con:"GHG inventory builds and refreshes, filing support and assurance-readiness reviews across US portfolios. Proportionate Scope 3 work for customer and LP requests.",
+act:"Map which portfolio companies cross the $1bn threshold, confirm the 2026 filings were made, and build 2027 Scope 1 and 2 inventories to an assurance-ready standard anyway.",
+src:[["CARB enforcement notice, Dec 2026","https://ww2.arb.ca.gov/sites/default/files/2026-12/SB253_EnforcementNotice_Dec2026.pdf"],["Cooley, 14 Dec 2026","https://www.cooley.com/news/insight/2026/2026-12-14-carb-extends-sb-253-reporting-flexibility-to-2027"],["Debevoise, Dec 2026","https://www.debevoise.com/insights/publications/2026/12/sb-253-carb-publishes-enforcement-notice-for-2027"]]},
+
+{id:"sfdr2",d:"2026-12-11",top:1,c:"reg",s:"hp",a:"PE firms",o:"Agreed, pending formal adoption",f:"Proposed",sec:ALL,cad:"Weekly",
+t:"SFDR 2.0 final compromise text circulated: three fund categories replace the Article 8/9 shorthand",
+sum:"Council and Parliament reached a provisional deal on 19 Nov 2026 creating Transition, ESG Basics and Sustainable product categories. The final compromise text went to member-state ambassadors on 11 Dec, with endorsement scheduled for 16 Dec (not confirmed in the sources reviewed) and a Parliament plenary vote still to come. Rules apply about 24 months after Official Journal publication, around 2029.",
+why:"It decides how EU-marketed PE funds raised from 2027 onward can describe their sustainability features, and which claims GPs can make in fundraising.",
+inv:"Fund naming, marketing documents and LP side letters need review. Existing Article 8/9 funds need a mapping plan, and category criteria may require new portfolio data.",
+reg:"Applies to EU AIFMs and to non-EU managers marketing funds in the EU. Commentators report managers may choose not to categorise certain funds, subject to safeguards.",
+con:"Fund categorisation assessments, and portfolio data systems that evidence category criteria (exclusions, transition plans, principal-adverse-impact style data).",
+act:"List current Article 8/9 funds and the fundraising pipeline, then run a gap analysis against category criteria once the final text is published.",
+src:[["Linklaters, Dec 2026","https://sustainablefutures.linklaters.com/post/102oewd/eusfdr-2-0-public-compromise-text-published-with-formal-votes-to-follow"],["CMS, final compromise text","https://cms.law/en/lux/legal-updates/sfdr-2.0-final-compromise-text-agreed-what-fund-managers-need-to-know"],["Regulation Tomorrow, Nov 2026","https://www.regulationtomorrow.com/2026/11/co-legislators-reach-agreement-on-sfdr-2-0/"]]},
+
+{id:"meta",d:"2026-12-13",c:"clim",s:"watch",a:"Portfolio cos",o:"Market expectation",f:"Fact",sec:["tech","ene","re","bs"],cad:"Daily",
+t:"Meta reports a 45% emissions rise and puts its 2030 net-zero date under review",
+sum:"As reported in ESG News’ round-up for the week ending 13 Dec 2026, Meta’s emissions rose 45% and its 2030 net-zero target is under review. It is one of the clearest signs yet that the AI build-out is straining corporate climate targets.",
+why:"Hyperscaler climate commitments shape what they demand from suppliers. Portfolio companies in data-center construction, equipment, power and services should expect customer requirements to shift and possibly loosen on timelines while tightening on data.",
+inv:"Customer-driven decarbonization requirements in contracts may change. Revenue theses built on hyperscaler net-zero spend need a sensitivity case.",
+reg:"No direct regulatory effect. Relevant to SB 253 Scope 3 debates and to Scope 2 accounting changes at the GHG Protocol.",
+con:"Customer-requirement mapping and Scope 3 supplier engagement for portfolio companies selling into big tech.",
+act:"For data-center supply-chain holdings, review top-customer sustainability clauses and their exposure to target revisions.",
+src:[["ESG News, week of 7–13 Dec 2026","https://esgnews.com/esg-news-week-in-review-dec-7-dec-13-2026/"]]},
+
+{id:"ambienta",d:"2026-12-02",top:1,c:"firm",s:"opp",a:"PE firms",o:"Market expectation",f:"Fact",sec:["ind","cp","bs"],cad:"Daily",
+t:"Ambienta closes its fifth environmental buyout fund at more than €2.5bn",
+sum:"Ambienta V reached target about six months after launch and is roughly 60% larger than Fund IV (€1.55bn). It invests in established European companies whose products help customers use resources more efficiently or control pollution. Backers include pensions, insurers, sovereign funds, endowments and family offices across three continents.",
+why:"LP capital is concentrating in established specialist sustainability managers with a resource-efficiency, not label-driven, thesis. Commentary frames it as confidence in the manager rather than a return to easy ESG fundraising.",
+inv:"Supports exit routes for mid-cap efficiency and pollution-control businesses, as specialist buyers need deal flow.",
+reg:"No regulatory implication. Note SFDR 2.0 categories will matter for how such funds are marketed from 2029.",
+con:"Impact measurement, avoided-emissions methods and environmental due diligence for thematic funds.",
+act:"For portfolio companies with resource-efficiency products, document customer outcomes (energy, water, waste saved) to widen the buyer universe.",
+src:[["ESG Today","https://www.esgtoday.com/?p=27233"],["Il Sole 24 Ore","https://en.ilsole24ore.com/art/ambienta-closes-its-fifth-fund-at-over-25-billion-AJp6lMZC"]]},
+
+{id:"tpg",d:"2026-10-30",c:"firm",s:"opp",a:"PE firms",o:"Market expectation",f:"Fact",sec:["ene","ind","log","re"],cad:"Weekly",
+t:"TPG closes Rise Climate II and its Global South Initiative with $10.4bn in commitments",
+sum:"TPG announced final close of TPG Rise Climate II and the Global South Initiative with $10.4bn in aggregate commitments across the funds and related vehicles. The Global South Initiative closed at its $2.5bn target, and investors new to TPG supplied 31% of commitments.",
+why:"Large-scale climate capital is still being raised in the US despite political headwinds, with emerging markets now a distinct strategy.",
+inv:"More competition for energy-transition assets and more buyers for climate-solution businesses at exit. These are commitments, not deployed capital.",
+reg:"None directly.",
+con:"Climate-solution diligence, impact and avoided-emissions measurement, and E&S standards (IFC Performance Standards) for emerging-market deals.",
+act:"Track the deployment pace and sectors of climate funds as an indicator of buyer demand for climate-solution portfolio companies.",
+src:[["Kirkland & Ellis, Nov 2026","https://www.kirkland.com/news/press-release/2026/11/kirkland-advises-tpg-on-close-of-tpg-rise-climate-ii-at-more-than-$10-billion"],["Private Equity Wire","https://www.privateequitywire.co.uk/tpg-raises-10bn-for-second-climate-private-equity-fund/"]]},
+
+{id:"ninth",d:"2026-11-09",c:"reg",s:"reg",a:"Portfolio cos",o:"Partly enjoined",f:"Fact",sec:ALL,cad:"Daily",
+t:"Ninth Circuit lets SB 253 Scope 1–2 proceed and finds Scope 3 and SB 261 likely unconstitutional",
+sum:"The Ninth Circuit allowed California’s Scope 1 and 2 disclosure requirements to proceed while holding the Scope 3 requirement and SB 261 climate-risk reports likely unconstitutional. SB 261 had already been enjoined pending appeal since Nov 2025. Commentators expect the district court to enter a preliminary injunction on Scope 3 and SB 261 after the mandate issues.",
+why:"Clarifies the split between durable obligations (Scope 1–2) and contested ones (Scope 3, climate-risk narrative) in the largest US state regime.",
+inv:"Reduces near-term compliance cost for Scope 3 and climate-risk reporting, but voluntary demand from LPs, lenders and buyers remains.",
+reg:"SB 261 covers entities above $500m revenue doing business in California. Its final fate depends on further proceedings.",
+con:"Advisory on what to keep producing voluntarily, using ISSB/IFRS S2 as the reference.",
+act:"Keep climate-risk assessments that already exist; reuse them for lender, LP and buyer requests rather than shelving them.",
+src:[["Foley & Lardner, Nov 2026","https://www.foley.com/insights/publications/2026/11/california-climate-disclosure-laws-ninth-circuit-ruling-sb-253-scope-1-2-disclosures-move-ahead-sb-253-scope-3-disclosures-and-sb-261-expected-to-be-enjoined/"],["Simpson Thacher","https://www.stblaw.com/ninth-circuit-upholds-sb-253-scope-1-and-2-reporting-enjoins-scope-3-reporting-and-sb-261/"]]},
+
+{id:"sb253first",d:"2026-10-12",c:"reg",s:"reg",a:"Portfolio cos",o:"Mandatory",f:"Regulatory requirement",sec:ALL,cad:"Weekly",
+t:"First SB 253 Scope 1–2 reports came due 10 Nov 2026 after CARB’s rule took effect",
+sum:"California’s Office of Administrative Law approved CARB’s initial regulation on 12 Oct 2026, effective that day, making 10 Nov 2026 the first reporting deadline (moved from 10 Aug). First-year reports covered Scope 1 and 2 only and were accepted with or without limited assurance.",
+why:"The first mandatory US corporate GHG reporting cycle at scale is complete, which creates a public baseline buyers and lenders can check.",
+inv:"Filed figures become part of the data room; inconsistencies with marketing claims are a diligence red flag.",
+reg:"Mandatory for in-scope US entities; CARB regulation in force.",
+con:"Post-filing quality reviews and reconciliation with sustainability reports and lender reporting.",
+act:"Reconcile each filed inventory with what the company says elsewhere (website, LP reports, loan KPIs).",
+src:[["Greenberg Traurig, Oct 2026","https://www.gtlaw.com/en/insights/2026/10/california-sb-253-carb-sets-nov-10-2026-deadline-for-scope-1-and-scope-2-emissions-reports"],["CARB regulatory update, Dec 2026","https://ww2.arb.ca.gov/sites/default/files/2026-12/SB253_RegulatoryUpdate_Dec2026.pdf"]]},
+
+{id:"omnibus",d:"2026-02-26",c:"reg",s:"reg",a:"Portfolio cos",o:"Mandatory (narrowed)",f:"Regulatory requirement",sec:ALL,cad:"Monthly",
+t:"Omnibus I in force: CSRD narrowed to 1,000+ employees and €450m+ turnover; CSDDD to 5,000+ and €1.5bn+",
+sum:"Directive (EU) 2026/470 was published on 26 Feb 2026 and entered into force on 18 Mar 2026. CSRD now targets companies with more than 1,000 employees and more than €450m net turnover; CSDDD applies only to groups above 5,000 employees and €1.5bn worldwide turnover in two consecutive years. Member states transpose the CSRD changes by 19 Mar 2027 and the CSDDD changes by 26 Jul 2028. An earlier ‘stop-the-clock’ directive had already delayed second- and third-wave reporting by two years.",
+why:"Most mid-market portfolio companies leave mandatory CSRD scope; large-cap and EU-heavy holdings remain. Value-chain protections limit data requests to smaller suppliers.",
+inv:"Lower compliance spend, but buyers, lenders and LPs still ask for the data. Avoid dismantling programs that support exit value.",
+reg:"Mandatory for in-scope EU companies and certain non-EU groups with large EU turnover; scope depends on national transposition.",
+con:"Scope re-assessments, right-sizing reporting programs and voluntary reporting using the EU voluntary standard.",
+act:"Re-run CSRD and CSDDD scoping for every EU-exposed portfolio company on the new thresholds and decide which programs to keep as value-creation tools.",
+src:[["Latham & Watkins","https://www.lw.com/en/insights/eu-sustainability-omnibus-published-in-the-official-journal"],["DLA Piper, Mar 2026","https://www.dlapiper.com/en/insights/blogs/environment-health-safety-and-product-compliance/2026/eu-omnibus-i-directive-amending-csrd-and-csddd-will-enter-into-force-on-18-march-2026"]]},
+
+{id:"esrs",d:"2026-07-03",c:"reg",s:"reg",a:"Portfolio cos",o:"Mandatory (in scope); voluntary standard for others",f:"Regulatory requirement",sec:ALL,cad:"Monthly",
+t:"Commission adopts simplified ESRS and a voluntary reporting standard for smaller companies",
+sum:"The Commission adopted 12 revised ESRS with far fewer datapoints, plus a separate voluntary standard for companies outside CSRD scope, and sent both for Parliament and Council scrutiny. Without objection the revised ESRS were expected to enter into force around 10 Nov 2026 and apply from FY2027, with early use allowed for FY2026. Entry into force was not confirmed in the sources reviewed.",
+why:"The voluntary standard is likely to become the common template that banks, buyers and large customers use when asking mid-market companies for ESG data.",
+inv:"Smaller reporting burden for in-scope companies; a standard template lowers the cost of answering lender and buyer questionnaires.",
+reg:"Revised ESRS are mandatory for CSRD-scope companies; the smaller-company standard is voluntary.",
+con:"ESRS gap re-assessments; voluntary-standard reports as a lighter product for mid-market portfolios.",
+act:"Adopt the voluntary standard as the default ESG data format for EU portfolio companies outside CSRD scope.",
+src:[["European Commission, 3 Jul 2026","https://finance.ec.europa.eu/news/commission-adopts-revised-sustainability-reporting-standards-reduce-administrative-burdens-eu-2026-07-03_en"],["EFRAG","https://www.efrag.org/en/news-and-calendar/news/european-commission-publishes-delegated-act-on-revised-esrs-and-voluntary-sustainability-reporting"]]},
+
+{id:"taxonomy",d:"2026-01-08",c:"reg",s:"stable",a:"Portfolio cos",o:"Mandatory (in scope)",f:"Regulatory requirement",sec:ALL,cad:"Monthly",
+t:"EU Taxonomy reporting simplified with a 10% materiality threshold and lighter pollution DNSH criteria",
+sum:"The revised Taxonomy delegated act was published on 8 Jan 2026 and entered into force on 28 Jan. Companies can skip detailed eligibility and alignment work for activities below a cumulative 10% of turnover, capex or opex, and some ‘do no significant harm’ chemicals criteria were simplified. Sources differ on whether a one-year deferral applies to every reporter.",
+why:"Fewer Taxonomy KPIs to produce for in-scope portfolio companies; alignment remains a marketing and financing tool.",
+inv:"Lower reporting cost. Taxonomy-aligned capex remains relevant to green financing and some buyers.",
+reg:"Applies to CSRD-scope companies; financial market participants use the data in fund disclosures.",
+con:"Taxonomy materiality assessments and alignment for green-loan eligibility.",
+act:"Document the materiality judgement used to exclude activities; auditors will ask.",
+src:[["EY","https://www.ey.com/en_gl/technical/csrd-technical-resources/revised-delegated-act-on-eu-taxonomy-enters-into-force"],["Linklaters","https://sustainablefutures.linklaters.com/post/102m1i3/eu-delegated-act-on-simplifying-taxonomy-reporting-published-in-the-official-jou"]]},
+
+{id:"sec",d:"2026-05-08",c:"reg",s:"stable",a:"Both",o:"Stayed; rescission proposed",f:"Fact",sec:ALL,cad:"Weekly",
+t:"SEC stops defending its 2024 climate disclosure rule and moves to rescind it",
+sum:"The SEC sent a proposal to rescind the 2024 rule to OIRA on 4 May 2026 and told the Eighth Circuit on 8 May it will reconsider through notice-and-comment rather than defend. Challengers have asked the court to vacate the rule, which has never taken effect.",
+why:"No federal climate disclosure mandate for US issuers is in the planning horizon. Pressure now comes from California, the EU and UK, LPs, lenders and buyers.",
+inv:"For IPO exits, materiality-based disclosure of climate risks under existing SEC rules and guidance still applies.",
+reg:"Rule stayed; check the Eighth Circuit docket (No. 24-1522) and the SEC’s final rescission.",
+con:"IPO-readiness reviews of climate and sustainability statements for consistency and support.",
+act:"Do not build programs around the SEC rule; anchor US climate reporting on SB 253 and ISSB-style voluntary reporting.",
+src:[["Ballotpedia News, 19 May 2026","https://news.ballotpedia.org/2026/05/19/sec-moves-to-rescind-2024-climate-disclosure-rule-2/"],["Harvard EELP","https://eelp.law.harvard.edu/sec-declines-to-defend-or-rescind-climate-risk-disclosure-rule/"]]},
+
+{id:"ghgp",d:"2026-10-06",c:"clim",s:"emerg",a:"Portfolio cos",o:"Voluntary standard",f:"Proposed",sec:["tech","ind","ene","re"],cad:"Monthly",
+t:"GHG Protocol’s Scope 2 revision converges on two market-based methods",
+sum:"The Scope 2 consultation closed on 31 Jan 2026 and a feedback summary followed in July. An October update proposes a role for two market-based methods reflecting the two ‘theories of change’ in the feedback. The 2025 consultation draft had proposed hourly matching and deliverability tests for energy certificates. A final standard is expected in 2027.",
+why:"Renewable energy certificate strategies used to report lower market-based Scope 2 may lose credibility, which affects decarbonization roadmaps and target claims.",
+inv:"Procurement strategy (PPAs vs unbundled certificates) and its cost, especially for data centers and energy-intensive manufacturers.",
+reg:"The Protocol is voluntary, but SB 253, IFRS S2 and ESRS E1 reference it, so changes flow into mandatory reporting.",
+con:"Scope 2 sensitivity analysis and energy procurement strategy.",
+act:"Stress-test reported market-based Scope 2 under hourly and regional matching; avoid long-dated unbundled certificate commitments until the final rule.",
+src:[["GHG Protocol, Oct 2026 update","https://ghgprotocol.org/sites/default/files/2026-10/S2-Market-Based-Method-Update-20261006.pdf"],["GHG Protocol feedback summary, Jul 2026","https://ghgprotocol.org/sites/default/files/2026-07/S2-ExecutiveSummary-PublicConsultation%20ummaryofFeedback-2026.07.29.pdf"]]},
+
+{id:"sbti",d:"2026-06-11",c:"clim",s:"emerg",a:"Portfolio cos",o:"Voluntary",f:"Fact",sec:ALL,cad:"Monthly",
+t:"SBTi releases its Corporate Net-Zero Standard V2.0",
+sum:"Version 2.0 overhauls Scope 3 target setting with several options and adds a hierarchy of decarbonization actions, including a defined role for market instruments. Companies setting targets in 2026 are pointed to the V1.3 criteria. Sources give different effective dates for V2.0 (2027 and 2028), so confirm with SBTi.",
+why:"More flexible Scope 3 routes make validated targets more attainable for mid-market companies, which matters for LP net-zero commitments that count portfolio coverage.",
+inv:"Target validation costs and the credibility of portfolio-alignment claims to LPs.",
+reg:"Voluntary; often referenced in sustainability-linked loans and LP side letters.",
+con:"Target-setting support, Scope 3 screening and transition-plan development.",
+act:"For companies mid-way through validation, check which version applies before submitting.",
+src:[["SBTi announcement","https://sciencebasedtargets.org/news/the-sbti-releases-corporate-net-zero-standard-v2-0-to-accelerate-corporate-climate-action"],["Ramboll, Jun 2026","https://www.ramboll.com/en-us/insights/decarbonise-for-net-zero/new-sbti-guidance-for-corporate-net-zero-target-setting-goes-into-effect-in-2028"]]},
+
+{id:"issb",d:"2026-07-22",c:"reg",s:"emerg",a:"Portfolio cos",o:"Mixed by jurisdiction",f:"Fact",sec:ALL,cad:"Monthly",
+t:"ISSB standards adopted in 35 jurisdictions, with 11 more planning to adopt",
+sum:"S&P Global’s tracker counted 35 jurisdictions adopting ISSB standards (voluntary or mandatory) at 22 Jul 2026, up from 28 in April, with 11 more planning. Approaches vary: Japan legislated mandatory use, Canada chose voluntary, Brazil mandated ISSB-aligned reporting for listed companies from 1 Jan 2026. Some jurisdictions are simplifying.",
+why:"IFRS S1/S2 is becoming the global baseline outside the EU, so it is the safest template for voluntary climate reporting by global portfolio companies.",
+inv:"Global buyers and listed acquirers will increasingly expect IFRS S2-shaped climate data.",
+reg:"Obligations depend on each jurisdiction’s adoption; private companies are rarely in direct scope.",
+con:"IFRS S2 readiness for IPO candidates and portfolio companies acquired by listed strategics.",
+act:"Use IFRS S2 as the voluntary climate disclosure template for non-EU portfolio companies.",
+src:[["S&P Global, Q3 2026","https://www.spglobal.com/sustainable1/en/insights/research-reports/issb-q3-2026"]]},
+
+{id:"uksrs",d:"2026-09-30",c:"reg",s:"reg",a:"Portfolio cos",o:"Mandatory for listed (comply or explain)",f:"Regulatory requirement",sec:ALL,cad:"Monthly",
+t:"UK: FCA aligns listed issuers’ disclosures with UK Sustainability Reporting Standards",
+sum:"The government published final UK SRS S1 and S2, based on ISSB, on 25 Feb 2026 for voluntary use. The FCA’s policy statement PS26/19 then applied them to listed issuers on a comply-or-explain basis; ICAEW reports adoption on 30 Sep 2026. Private companies are not directly in scope.",
+why:"Sets the disclosure bar for UK IPO exits and the format UK buyers will use for data requests.",
+inv:"IPO-track companies need UK SRS-ready data before listing.",
+reg:"Listed issuers; check PS26/19 for effective periods.",
+con:"IPO readiness and UK SRS gap analyses.",
+act:"Include UK SRS readiness in exit planning for any UK listing route.",
+src:[["FCA PS26/19","https://www.fca.org.uk/publications/policy-statements/ps26-19-aligning-listed-issuers-sustainability-disclosures-international-standards"],["ICAEW, Sep 2026","https://www.icaew.com/insights/viewpoints-on-the-news/2026/sep-2026/fca-finalises-uk-srs-reporting-rules"]]},
+
+{id:"tcfd",d:"2023-10",c:"reg",s:"stable",a:"Both",o:"Voluntary (legacy)",f:"Fact",sec:ALL,cad:"Monthly",
+t:"TCFD has disbanded; its recommendations now live inside IFRS S2",
+sum:"After the ISSB issued IFRS S1 and S2 in 2023, the Financial Stability Board asked the IFRS Foundation to take over monitoring of climate disclosures and the TCFD disbanded after its 2023 status report. Kept here as older but still relevant context.",
+why:"Many LP questionnaires and UK rules still say ‘TCFD’. The practical successor is IFRS S2, which keeps the four pillars and adds detail.",
+inv:"Existing TCFD reports remain usable building blocks for S2-style reporting.",
+reg:"Legacy TCFD references in UK and other rules are migrating to ISSB-based standards.",
+con:"Upgrading TCFD reports to IFRS S2 or UK SRS.",
+act:"Describe portfolio climate reporting as IFRS S2-aligned, not TCFD-aligned, in new materials.",
+src:[["TCFD (FSB)","https://www.fsb-tcfd.org/"]]},
+
+{id:"cbam",d:"2026-01-01",c:"clim",s:"reg",a:"Portfolio cos",o:"Mandatory",f:"Regulatory requirement",sec:["ind","log","ene"],cad:"Monthly",
+t:"EU CBAM definitive regime is live; first certificate purchases open 1 Feb 2027",
+sum:"Since 1 Jan 2026, importers of more than 50 tonnes a year (cumulative) of covered iron and steel, aluminium, fertilisers and cement need authorised CBAM declarant status. Certificates for 2026 imports go on sale from 1 Feb 2027, priced off EU ETS auctions, and the first annual declaration and surrender is due by 30 Sep 2027.",
+why:"Embedded carbon becomes a cash cost for EU importers of heavy materials, and supplier emissions data quality directly affects that cost.",
+inv:"Margin pressure for EU importers and distributors; advantage for suppliers with verified low embedded emissions.",
+reg:"Mandatory for EU importers above the threshold; hydrogen and electricity are outside the 50-tonne de minimis.",
+con:"CBAM exposure assessments, supplier emissions data collection and pricing pass-through analysis.",
+act:"Quantify 2026 CBAM-covered import volumes and the 2027 certificate cost for each EU portfolio company.",
+src:[["European Commission, CBAM definitive regime","https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/cbam-definitive-regime_en"],["HSF Kramer","https://www.hsfkramer.com/ru/notes/energy/2026-posts/operationalisation-and-simplification-of-the-eu-cbam"]]},
+
+{id:"pfasmcl",d:"2026-05-18",c:"ehs",s:"watch",a:"Portfolio cos",o:"Proposed",f:"Proposed",sec:["ene","ind","re"],cad:"Weekly",
+t:"EPA proposes rescinding four PFAS drinking-water limits and moving the PFOA/PFOS deadline to 2031",
+sum:"EPA proposed to rescind the limits for PFHxS, PFNA, HFPO-DA (GenX) and the Hazard Index mixture, and to give water systems until 2031 to meet the PFOA and PFOS limits. The proposals were published on 20 May; no final rule had appeared by 1 Dec 2026. The PFOA and PFOS limits themselves are retained.",
+why:"Water utilities get time, but PFOA and PFOS remain regulated, states keep their own standards, and litigation exposure for manufacturers and users is unchanged.",
+inv:"Defers treatment capex for water-utility holdings; does not reduce liability for PFAS manufacturers or users.",
+reg:"Proposed rules only; the 2024 limits stay in force until final action.",
+con:"PFAS treatment planning for utilities; state-standard mapping.",
+act:"Keep PFAS treatment capex in utility models under both scenarios until the final rule.",
+src:[["Foley Hoag, May 2026","https://www.foleyhoag.com/news-and-insights/blogs/law-and-the-environment/2026/may/epa-proposes-to-revisit-pfas-drinking-water-rules/"],["Smart Water Magazine","https://smartwatermagazine.com/news/smart-water-magazine/us-epa-has-yet-to-finalise-its-rollback-of-forever-chemical-water-limits"]]},
+
+{id:"pfascercla",d:"2026-05",c:"ehs",s:"hp",a:"Portfolio cos",o:"Mandatory",f:"Regulatory requirement",sec:["ind","re","log","ene","cp"],cad:"Weekly",
+t:"PFOA and PFOS remain CERCLA hazardous substances while the D.C. Circuit challenge resumes",
+sum:"EPA kept the 2024 designation of PFOA and PFOS as CERCLA hazardous substances. The stayed court challenge restarted, with D.C. Circuit oral argument in Jan 2026; no ruling was found in the sources reviewed. EPA also plans a framework rule for future hazardous-substance designations.",
+why:"This is the PFAS exposure most likely to move valuations: cleanup cost recovery, release reporting and third-party claims at industrial and real-estate sites.",
+inv:"Affects indemnities, escrows and R&W insurance, where PFAS exclusions are increasingly common.",
+reg:"Mandatory now; check the D.C. Circuit outcome before closing deals that rely on it.",
+con:"PFAS-scoped Phase I/II assessments, site history reviews and liability quantification.",
+act:"Require PFAS use and release screening in all industrial, waste, airport-adjacent and real-estate deals, and check R&W policy exclusions.",
+src:[["Morgan Lewis, May 2026","https://www.morganlewis.com/ru/pubs/2026/05/pfas-regulation-and-litigation-continue-to-evolve-as-federal-deadlines-slip-and-states-press-ahead"],["EPA PFAS strategy release","https://www.epa.gov/newsreleases/epa-advances-comprehensive-pfas-strategy-legally-defensible-practical-scientifically"]]},
+
+{id:"tsca",d:"2026-04-13",top:1,c:"ehs",s:"hp",a:"Portfolio cos",o:"Mandatory",f:"Regulatory requirement",sec:["ind","cp","log","hc","tech"],cad:"Weekly",
+t:"TSCA PFAS reporting window opens no later than 31 Jan 2027",
+sum:"An EPA final rule (Federal Register, 13 Apr 2026) starts the one-time PFAS reporting window on 31 Jan 2027, or 60 days after a revised rule takes effect, whichever is earlier. The Nov 2025 proposal would shorten the window to three months and add exemptions; the 2011–2022 lookback is unchanged.",
+why:"Manufacturers and importers, potentially including importers of articles containing PFAS, must report historic uses. The data is hard to reconstruct quickly.",
+inv:"Compliance cost and penalty exposure for importers and distributors with weak supplier data.",
+reg:"Mandatory under TSCA section 8(a)(7); final scope depends on the revised rule.",
+con:"Supplier PFAS declarations, lookback data reconstruction and reporting support.",
+act:"Start supplier PFAS declarations now for 2011–2022 manufacturing and imports, prioritising consumer products, electronics and industrial distributors.",
+src:[["Federal Register, 13 Apr 2026","https://www.govinfo.gov/content/pkg/FR-2026-04-13/html/2026-07062.htm"],["EPA reporting-deadline update","https://www.epa.gov/chemicals-under-tsca/update-reporting-deadline-tsca-pfas-reporting-rule"]]},
+
+{id:"osha",d:"2026-04",c:"ehs",s:"watch",a:"Portfolio cos",o:"Proposed",f:"Proposed",sec:["ind","log","fb","re","ene"],cad:"Monthly",
+t:"OSHA’s heat standard stalls; enforcement continues through the General Duty Clause and state plans",
+sum:"OSHA proposed a heat injury and illness standard in Aug 2024 and held hearings from June to July 2025, but there is no final rule or target date. The heat National Emphasis Program was set to expire on 8 Apr 2026 (renewal not confirmed). California, Colorado, Maryland, Minnesota, Nevada, Oregon and Washington have their own heat standards.",
+why:"Heat is a growing workforce-safety and productivity risk for warehouses, construction, manufacturing and agriculture-linked food processing, regardless of the federal rule.",
+inv:"Productivity loss, injury costs and workers’ compensation premiums; cooling capex in warehouses.",
+reg:"No federal standard; General Duty Clause citations and state rules apply.",
+con:"Heat-illness prevention programs, site heat assessments and state-rule compliance.",
+act:"Roll out heat-illness prevention plans across portfolio sites in hot climates and in states with standards.",
+src:[["OSHA rulemaking page","https://www.osha.gov/heat-exposure/rulemaking"],["DLA Piper, Apr 2026","https://www.dlapiper.com/insights/publications/2026/04/osha-proposed-heat-rule"],["Ogletree","https://www.ogletree.com/insights-resources/blog-posts/oshas-heat-program-to-expire-while-heat-standard-stalls/"]]},
+
+{id:"esos",d:"2026-12",top:1,c:"ehs",s:"hp",a:"Portfolio cos",o:"Mandatory",f:"Regulatory requirement",sec:ALL,cad:"Daily",
+t:"UK ESOS Phase 4 qualification date is 31 Dec 2026; compliance due 5 Dec 2027",
+sum:"Large UK undertakings, assessed together with their corporate group, that qualify on 31 Dec 2026 must complete Phase 4 energy audits and notify compliance by 5 Dec 2027, per a December 2026 UK ESG market alert. The same alert notes the FCA has finalised rules for ESG ratings providers.",
+why:"PE ownership structures can pull UK portfolio companies into scope through group aggregation, and Phase 4 is a fixed, enforceable deadline.",
+inv:"Audit cost; energy savings opportunities identified by audits can be value-creation levers.",
+reg:"Mandatory for qualifying UK undertakings and groups.",
+con:"ESOS audits, group-structure scoping and energy-efficiency roadmaps.",
+act:"Confirm the group structure and qualification of each UK portfolio company as of 31 Dec 2026.",
+src:[["Lexology, ESG Market Alert UK, Dec 2026","https://www.lexology.com/library/detail.aspx?g=645c6edd-cce4-44cc-adc3-d2332b5bf317"]]},
+
+{id:"eeoc",d:"2026-06-04",c:"soc",s:"hp",a:"Both",o:"Mandatory (Title VII enforcement)",f:"Fact",sec:ALL,cad:"Weekly",
+t:"EEOC makes DEI-related discrimination its top enforcement priority",
+sum:"The EEOC’s June 2026 National Enforcement Plan puts ‘DEI-related race and sex discrimination’ first. It followed a Feb 2026 letter to the 500 largest US companies and a first DEI-related conciliation of $500,000 in March. The agency rescinded its 1979 affirmative-action guidance on 30 June and in July voted to advance a proposal ending annual EEO-1 reporting; current obligations remain.",
+why:"Workforce programs, ERGs, supplier-diversity schemes and DEI-linked incentive metrics carry legal risk for US employers.",
+inv:"Litigation and reputational exposure; DEI KPIs in loan agreements, management plans and LP reports need legal review.",
+reg:"Title VII applies to private employers with 15+ employees.",
+con:"Human-capital program reviews that re-anchor on safety, retention, engagement and access.",
+act:"Have counsel review ERGs, targeted programs, supplier diversity and DEI-linked incentives; re-frame KPIs around workforce outcomes.",
+src:[["Troutman Pepper, Aug 2026","https://www.troutman.com/insights/eeocs-2026-national-enforcement-plan-and-related-actions-what-changed-and-what-employers-should-do-now/"],["HSF Kramer, Jul 2026","https://www.hsfkramer.com/pt_BR/insights/2026-07/eeoc-issues-new-national-enforcement-plan"],["Foley & Lardner, Apr 2026","https://www.foley.com/insights/publications/2026/04/eeoc-investigation-into-employers-dei-practices-results-in-500000-settlement/"]]},
+
+{id:"flr",d:"2026-06-30",c:"soc",s:"reg",a:"Portfolio cos",o:"Mandatory from 14 Dec 2027",f:"Regulatory requirement",sec:["cp","fb","ind","tech","hc","log"],cad:"Monthly",
+t:"EU Forced Labour Regulation guidelines published; product ban applies from 14 Dec 2027",
+sum:"The Commission published implementation guidelines (sources date them 26 or 30 June 2026) and a single portal for Regulation (EU) 2024/3015. From 14 Dec 2027 products made with forced labour cannot be placed on or exported from the EU market, across all sectors and including goods already on the market. Investigations should conclude within about nine months, penalties are uncapped, and member states had to set penalty rules by 14 Dec 2026.",
+why:"Product-level chain-of-custody evidence becomes the practical defence, which most mid-market supply chains cannot yet produce.",
+inv:"Risk of product withdrawal and stranded inventory for consumer, apparel, electronics, solar and food portfolio companies.",
+reg:"Applies to any economic operator placing products on the EU market, regardless of size.",
+con:"Supply-chain mapping, human-rights due diligence and traceability systems.",
+act:"Map tier-2+ suppliers for high-risk inputs (cotton, polysilicon, aluminium, seafood) and start collecting chain-of-custody evidence in 2027.",
+src:[["Covington, Jul 2026","https://www.cov.com/en/news-and-insights/insights/2026/07/european-commission-publishes-forced-labour-regulation-guidelines-key-takeaways-for-companies"],["Linklaters","https://sustainablefutures.linklaters.com/post/102n7tb/eu-forced-labour-regulation-commission-publishes-long-awaited-implementation-gui"]]},
+
+{id:"ecgt",d:"2026-09-27",c:"gov",s:"reg",a:"Portfolio cos",o:"Mandatory",f:"Regulatory requirement",sec:["cp","fb","hc","tech"],cad:"Weekly",
+t:"EU rules banning generic green claims and offset-based ‘climate neutral’ product claims now apply",
+sum:"Directive (EU) 2024/825, Empowering Consumers for the Green Transition, applies from 27 Sep 2026. It bans generic environmental claims such as ‘eco-friendly’ without recognised excellent performance, product claims of climate neutrality based on offsetting, and sustainability labels not based on a certification scheme or public authority. National consumer authorities enforce it.",
+why:"Consumer-facing portfolio companies selling in the EU must audit packaging, websites and advertising.",
+inv:"Relabelling costs and enforcement risk; brand claims become a diligence item.",
+reg:"Mandatory for traders selling to EU consumers.",
+con:"Green-claims audits and substantiation files.",
+act:"Run a claims inventory for each EU consumer-facing portfolio company and remove or substantiate generic and offset-based claims.",
+src:[["EUR-Lex, Directive (EU) 2024/825","https://eur-lex.europa.eu/eli/dir/2024/825/oj"]]},
+
+{id:"asic",d:"2026-08",c:"gov",s:"watch",a:"PE firms",o:"Mandatory",f:"Fact",sec:["bs"],cad:"Weekly",
+t:"Australian court orders A$7.3m penalty against a fund operator over how it ran an ESG fund",
+sum:"Following ASIC proceedings, the court ordered Fiducian Investment Management Services to pay A$7.3m over the operation of its ESG fund. ASIC relied for the first time in a greenwashing case on the responsible entity’s duty of care and diligence, not only on misleading-conduct provisions. Commentary dates the liability finding to Aug 2026; one source gives an earlier date.",
+why:"Greenwashing enforcement is moving from what a manager said to whether its process delivered it, which is directly relevant to GP exclusion screens and ESG policies.",
+inv:"Fund-level enforcement and reputational risk; LPs ask for evidence that stated ESG processes operate.",
+reg:"Australian law, but the theory travels to other fiduciary regimes.",
+con:"Testing that ESG policies, screens and monitoring work as documented.",
+act:"Test a sample of deals against the firm’s stated ESG policy and fix gaps before an LP or regulator does.",
+src:[["ASIC media release 26-191MR","https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-191mr-court-orders-fiducian-investment-management-services-to-pay-73-million-penalty-over-operation-of-esg-fund"],["Hall & Wilcox","https://hallandwilcox.com.au/news/asic-greenwashing-penalty-fiducian-decision-highlights-need-for-esg-oversight/"]]},
+
+{id:"pecr",d:"2026-09",c:"firm",s:"watch",a:"PE firms",o:"Market expectation",f:"Commentary",sec:["ene"],cad:"Monthly",
+t:"Advocacy scorecard grades large PE firms’ energy portfolios: Apollo B, Blackstone C, KKR D, Carlyle D",
+sum:"The 2026 Private Equity Climate Risks Scorecard, produced by an advocacy coalition, estimates that the energy portfolios of 20 large PE firms emit about 1.5 Gt CO2e a year and grades firms on climate policy and fossil exposure. Its methodology is advocacy-driven and not independently verified.",
+why:"These grades feed LP questions, campaign targeting and press coverage of specific portfolio companies.",
+inv:"Reputational pressure on fossil-heavy portfolios; possible LP friction in fundraising.",
+reg:"None.",
+con:"Portfolio emissions baselines and transition plans for energy holdings.",
+act:"Prepare a fact-based response pack for LPs on energy-portfolio emissions and transition plans.",
+src:[["PE Climate Risks Scorecard 2026 (PDF)","https://peclimaterisks.org/wp-content/uploads/2026/09/PECR_Report_Scorecard_2026.pdf"]]},
+
+{id:"kkr",d:"2026-06",c:"firm",s:"stable",a:"PE firms",o:"Voluntary",f:"Commentary",sec:ALL,cad:"Monthly",
+t:"KKR publishes its 2025 sustainability reporting suite",
+sum:"Published in June 2026 and covering calendar 2025, the report cites more than $52bn of climate and environmental sustainability investments since 2010. These figures are self-reported and not independently verified here.",
+why:"Large-GP reports set the expectations LPs bring to mid-market managers.",
+inv:"Benchmark for the GP disclosure LPs will compare against.",
+reg:"Voluntary.",
+con:"Benchmarking GP reporting for mid-market clients.",
+act:"Compare client GP reports to large-GP disclosures on portfolio coverage of emissions data and targets.",
+src:[["KKR 2025 Sustainability Report (PDF)","https://www.kkr.com/content/dam/kkr/sustainability/pdf/2025-sustainability-report.pdf"]]},
+
+{id:"carlyle",d:"2026-06",c:"firm",s:"stable",a:"PE firms",o:"Voluntary",f:"Commentary",sec:ALL,cad:"Monthly",
+t:"Carlyle’s 2026 sustainability report describes a firmwide physical climate risk approach",
+sum:"Carlyle’s 2026 report, published in June 2026, describes launching a firmwide approach to assessing and managing physical climate risk across its portfolio. Self-reported; not independently verified.",
+why:"Physical risk is moving from a diligence add-on to a portfolio-wide ownership process at large GPs.",
+inv:"Signals that buyers and lenders will expect asset-level physical risk data.",
+reg:"Voluntary.",
+con:"Portfolio-wide physical climate risk screening.",
+act:"Offer clients an asset-level physical risk screen that feeds insurance and capex planning.",
+src:[["Carlyle 2026 Sustainability Report (PDF)","https://www.carlyle.com/sites/default/files/2026-06/CARL1024946-26-Carlyle-ESG-Report-2026-V24-2.pdf"]]},
+
+{id:"apollo",d:"2026-06",c:"firm",s:"stable",a:"PE firms",o:"Voluntary",f:"Commentary",sec:["ene","re"],cad:"Monthly",
+t:"Apollo publishes its 2025 sustainability report",
+sum:"Apollo’s 2025 report, dated June 2026, covers climate and transition investing and portfolio engagement. Figures in it are self-reported. The advocacy scorecard above gave Apollo the highest grade among the largest four US firms.",
+why:"Shows how large credit-and-equity platforms frame transition finance to LPs.",
+inv:"Transition-finance demand supports valuations of energy-efficiency and infrastructure businesses.",
+reg:"Voluntary.",
+con:"Transition-finance eligibility and reporting.",
+act:"Use as a reference when helping clients define transition-capital criteria.",
+src:[["Apollo 2025 Sustainability Report (PDF)","https://www.apollo.com/content/dam/apolloaem/documents/impact/apollo-2025-sustainability-report-june-2026.pdf"]]},
+
+{id:"bain",d:"2026-06",c:"firm",s:"stable",a:"PE firms",o:"Voluntary",f:"Commentary",sec:ALL,cad:"Monthly",
+t:"Bain Capital’s June 2026 sustainability report frames sustainability as portfolio value creation",
+sum:"The report, titled ‘Sustainable Growth and Innovation’, covers climate strategy, energy transition, workforce (‘future-ready teams’), healthcare innovation and community engagement. Self-reported.",
+why:"Large GPs are recasting ESG as value creation and workforce capability rather than standalone reporting.",
+inv:"Language LPs increasingly expect: operational outcomes, not policy statements.",
+reg:"Voluntary.",
+con:"Value-creation framing of ESG programs.",
+act:"Help clients present ESG work as EBITDA, risk and talent outcomes.",
+src:[["Bain Capital Sustainability Report, June 2026 (PDF)","https://cdn-east2.baincapital.com/2026-07/Bain-Capital-Sustainability-Report-June2026_1.pdf"]]},
+
+{id:"dc",d:"2026-05-12",c:"data",s:"opp",a:"Both",o:"Market expectation",f:"Fact",sec:["tech","ene","re"],cad:"Monthly",
+t:"PE investment in US data centers reached $45.7bn in 2025, a five-year high",
+sum:"S&P Global Market Intelligence counts $45.7bn of private equity investment in US data centers in 2025. Its 451 Research unit forecasts global data-center power use rising from 860 TWh in 2025 to 1,587 TWh in 2030. Power availability, not capital, is now the main constraint, and surging demand is testing corporate sustainability targets.",
+why:"Data centers and their power supply are among the largest PE growth themes and among the most ESG-exposed: energy, water, Scope 2, land use and community opposition.",
+inv:"Interconnection delays, power-price exposure, water stress and permitting risk drive returns.",
+reg:"State and local permitting, water rules and GHG Protocol Scope 2 changes.",
+con:"Energy and water diligence, community-impact assessments and Scope 2 procurement strategy.",
+act:"Add power-supply, water-stress and community-acceptance screens to every data-center and digital-infrastructure deal.",
+src:[["S&P Global, 12 May 2026","https://www.spglobal.com/market-intelligence/en/news-insights/articles/2026/5/private-equity-investment-surge-sends-us-data-center-deals-to-5-year-high-100947405"],["S&P Global, 6 May 2026","https://www.spglobal.com/market-intelligence/en/news-insights/articles/2026/5/surging-us-data-center-power-demand-tests-sustainability-targets-101100707"]]},
+
+{id:"sec-cyber",d:"2023-07-26",c:"data",s:"stable",a:"Portfolio cos",o:"Mandatory (listed)",f:"Regulatory requirement",sec:ALL,cad:"Monthly",
+t:"SEC cybersecurity disclosure rules remain the bar for IPO-track portfolio companies",
+sum:"The SEC’s 2023 rules require listed companies to disclose material cybersecurity incidents within four business days and to describe cyber risk management and governance annually. Kept as older but still relevant context for exits.",
+why:"Cyber and AI governance are now part of governance diligence, and IPO candidates must be able to meet these rules on day one.",
+inv:"Weak cyber governance is a valuation and timing risk for IPO exits.",
+reg:"Applies to SEC registrants.",
+con:"Cyber and AI governance readiness reviews alongside ESG exit readiness.",
+act:"Add cyber incident-response and board oversight evidence to the exit-readiness checklist.",
+src:[["SEC press release 2023-139","https://www.sec.gov/news/press-release/2023-139"]]},
+
+{id:"ilpa",d:"2026-01-01",c:"gov",s:"stable",a:"PE firms",o:"Market expectation",f:"Fact",sec:ALL,cad:"Monthly",
+t:"ILPA’s updated Reporting Template applies to funds from Q1 2026; EDCI runs its 2026 cycle",
+sum:"ILPA’s updated Reporting Template and new Performance Template replace the 2016 template for funds in their investment period during Q1 2026 or launched from 1 Jan 2026. They cover fees and performance, not ESG. ESG metrics continue through the ESG Data Convergence Initiative; a vendor summary describes refined emissions reporting and new optional metrics for 2026 (confirm against EDCI guidance).",
+why:"LPs are standardising what they get from GPs; ESG data is expected to be as consistent as financial reporting.",
+inv:"Operational cost for GP reporting teams; better data comparability for fundraising.",
+reg:"Market standard, not regulation.",
+con:"EDCI data collection, quality checks and portfolio benchmarking.",
+act:"Run the EDCI submission as a data-quality exercise, not just a form; track year-on-year coverage.",
+src:[["ILPA templates hub","https://ilpa.org/industry-guidance/templates-standards-model-documents/updated-ilpa-templates-hub"],["Key ESG help article on EDCI 2026","https://intercom.help/key-esg/en/articles/13413678-key-changes-to-the-edci-submission-for-2026-what-you-need-to-know"]]},
+
+{id:"lps",d:"2026",c:"gov",s:"stable",a:"PE firms",o:"Market expectation",f:"Fact",sec:ALL,cad:"Monthly",
+t:"LP surveys: ESG credentials still weigh in GP selection",
+sum:"In the SS&C Intralinks 2026 LP survey of 280+ investors, more than three-quarters said ESG credentials are very important when evaluating GPs. LGT Capital Partners’ 2026 ESG report assessed 119 managers (100 in 2025) and finds ESG integration still widely adopted in the US despite political headwinds. A third-party summary of Malk Partners’ 2026 report cites 83% of LPs declining a GP mainly over ESG concerns; that figure was not checked against the original.",
+why:"LP demand for ESG process and data is holding even as regulation narrows, especially among European and Canadian LPs.",
+inv:"Fundraising risk for GPs that cut ESG programs too far.",
+reg:"Market expectation.",
+con:"GP ESG program design, LP questionnaire responses and DDQ support.",
+act:"Keep a lean, evidence-based ESG program that answers the top LP questionnaires without manual scrambling.",
+src:[["SS&C Intralinks","https://www.intralinks.com/resources/blog/what-limited-partners-want-general-partners-2026"],["LGT Capital Partners ESG report 2026","https://www.lgtcp.com/esg-report-2026/manager-assessments-private-markets"],["Eqvista summary of 2026 data","https://eqvista.com/esg-in-private-equity-trends/"]]},
+
+{id:"nysf",d:"2026-09-23",c:"reg",s:"watch",a:"Portfolio cos",o:"Struck down; appeal possible",f:"Fact",sec:["ene"],cad:"Weekly",
+t:"Federal courts strike down New York’s Climate Change Superfund Act",
+sum:"A Northern District of New York judge held the Act preempted by the Clean Air Act (and, for foreign producers, by the foreign affairs doctrine). On 23 Sep 2026 the Southern District permanently enjoined enforcement in United States v. New York. Vermont’s similar law is also under challenge, and sources conflict on its status. The Supreme Court scheduled argument in Suncor v. Boulder County for 5 Oct 2026, which bears on state climate-liability claims.",
+why:"State ‘polluter pays’ laws were a material contingent liability for fossil-fuel producers; that risk has fallen but is not settled.",
+inv:"Reduces near-term liability for oil, gas and coal producers; watch appeals and the Supreme Court decision.",
+reg:"State-level; outcome turns on federal preemption.",
+con:"Climate-liability exposure analysis for energy holdings.",
+act:"Keep climate-liability scenarios in energy-asset valuations until appeals and Suncor resolve.",
+src:[["Jones Day, Sep 2026","https://www.jonesday.com/en/insights/2026/09/federal-court-holds-new-yorks-climate-superfund-law-preempted-by-caa"],["Foley Hoag, Sep 2026","https://foleyhoag.com/news-and-insights/blogs/energy-and-climate-counsel/2026/september/second-decision-to-block-new-york-climate-change-superfund-act-issued"],["Holland & Knight, 3 Sep 2026","https://www.hklaw.com/en/insights/publications/2026/09/federal-court-blocks-new-yorks-75-billion-climate-superfund-act"]]}
+];
+
+const WATCH=[
+["CSRD (Omnibus I)","EU","Effective, narrowed","Portfolio cos","Mandatory","Transposition by 19 Mar 2027","omnibus"],
+["ESRS, revised","EU","Finalised by Commission","Portfolio cos","Mandatory in scope","Applies FY2027; FY2026 early use","esrs"],
+["EU voluntary standard for smaller companies","EU","Finalised by Commission","Portfolio cos","Voluntary","Template for value-chain requests","esrs"],
+["EU Taxonomy, simplified","EU","Effective","Portfolio cos","Mandatory in scope","In force since 28 Jan 2026","taxonomy"],
+["SFDR 2.0","EU","Agreed, pending adoption","PE firms","Mandatory","Applies ~24 months after publication","sfdr2"],
+["CSDDD (Omnibus I)","EU","Effective, narrowed","Portfolio cos","Mandatory, very large only","Transposition by 26 Jul 2028","omnibus"],
+["Forced Labour Regulation","EU","Finalised","Portfolio cos","Mandatory","Applies 14 Dec 2027","flr"],
+["Green claims (Directive 2024/825)","EU","Effective","Portfolio cos (B2C)","Mandatory","Applies since 27 Sep 2026","ecgt"],
+["CBAM","EU","Effective","Portfolio cos (importers)","Mandatory","Certificates 1 Feb 2027; declaration 30 Sep 2027","cbam"],
+["SEC climate rule","US","Challenged; rescission proposed","Both","Not in effect","Eighth Circuit and final rescission","sec"],
+["California SB 253, Scope 1–2","US-CA","Effective","Portfolio cos >$1bn revenue","Mandatory","2027 cycle; rules for 2027+ pending","ca-dec8"],
+["California SB 253, Scope 3","US-CA","Challenged, not enforced","Portfolio cos >$1bn revenue","Paused","District court injunction expected","ninth"],
+["California SB 261","US-CA","Challenged, enjoined","Portfolio cos >$500m revenue","Paused","Further proceedings","ninth"],
+["New York Climate Superfund","US-NY","Struck down","Fossil fuel producers","Not enforceable","Appeal; Supreme Court Suncor","nysf"],
+["PFAS drinking-water limits","US","Delayed; rollback proposed","Portfolio cos (water)","Mandatory until changed","Final rule pending","pfasmcl"],
+["PFAS as CERCLA hazardous substances","US","Effective; challenged","Portfolio cos","Mandatory","D.C. Circuit decision","pfascercla"],
+["TSCA PFAS reporting","US","Delayed; revision pending","Portfolio cos","Mandatory","Window opens by 31 Jan 2027","tsca"],
+["OSHA heat standard","US","Proposed, stalled","Portfolio cos","Proposed","No target date","osha"],
+["ISSB IFRS S1/S2","Global","Effective by jurisdiction","Portfolio cos","Mixed","35 jurisdictions adopted","issb"],
+["UK SRS","UK","Effective for listed issuers","Portfolio cos (listed)","Comply or explain","IPO exits","uksrs"],
+["UK ESOS Phase 4","UK","Effective","Portfolio cos","Mandatory","Qualify 31 Dec 2026; comply 5 Dec 2027","esos"],
+["GHG Protocol Scope 2","Global","Proposed revision","Portfolio cos","Voluntary standard","Final standard expected 2027","ghgp"],
+["SBTi Net-Zero Standard V2.0","Global","Finalised","Portfolio cos","Voluntary","Effective date to confirm","sbti"],
+["TCFD","Global","Disbanded; folded into IFRS S2","Both","Voluntary legacy","Use IFRS S2","tcfd"]
+];
+const DIR={ "Effective":"d-up","Effective, narrowed":"d-down","Finalised":"d-up","Finalised by Commission":"d-up","Agreed, pending adoption":"d-up","Challenged; rescission proposed":"d-down","Challenged, not enforced":"d-pause","Challenged, enjoined":"d-pause","Struck down":"d-down","Delayed; rollback proposed":"d-down","Effective; challenged":"d-pause","Delayed; revision pending":"d-pause","Proposed, stalled":"d-pause","Effective by jurisdiction":"d-up","Effective for listed issuers":"d-up","Proposed revision":"d-pause","Disbanded; folded into IFRS S2":"d-pause"};
+
+const DEADLINES=[
+["2026-12-31","UK ESOS Phase 4 qualification date","esos",""],
+["2027-01-01","Revised ESRS apply to FY2027 reports (if in force)","esrs",""],
+["2027-01-31","TSCA PFAS reporting window opens, at the latest","tsca",""],
+["2027-02-01","CBAM certificates for 2026 imports go on sale","cbam",""],
+["2027-03-19","Member states transpose CSRD changes from Omnibus I","omnibus",""],
+["2027-06-30","Supreme Court decision in Suncor v. Boulder County expected by end of term","nysf","expected"],
+["2027-09-30","First CBAM annual declaration and certificate surrender","cbam",""],
+["2027-12-14","EU Forced Labour Regulation applies","flr",""],
+["2028-07-26","Member states transpose CSDDD changes","omnibus",""]
+];
+
+const KPIS=[
+["35","jurisdictions have adopted ISSB standards","Up from 28 in April 2026. S&P Global, 22 Jul 2026","issb"],
+["€450m","new CSRD turnover threshold, with 1,000+ employees","Omnibus I, in force 18 Mar 2026","omnibus"],
+["$45.7bn","PE investment in US data centers in 2025","Five-year high. S&P Global, May 2026","dc"],
+["$10.4bn","raised by TPG Rise Climate II and its Global South Initiative","Commitments, not deployed. Oct 2026","tpg"]
+];
+
+const RISKS=[
+["PFAS liability now travels with the asset","CERCLA designation stands; R&W policies increasingly exclude PFAS, so it lands in price and escrow.","pfascercla"],
+["Scope 2 claims may not survive the GHG Protocol rewrite","Certificate-based reductions in decarbonization plans could be restated under hourly matching.","ghgp"],
+["DEI-linked programs and incentives carry US legal risk","EEOC enforcement plan targets DEI-related discrimination; review KPIs in MIPs and loans.","eeoc"],
+["Forced-labour exposure becomes a product ban in the EU","From 14 Dec 2027, missing chain-of-custody evidence can mean withdrawn products.","flr"],
+["AI power demand is testing climate targets","Data-center build-out strains Scope 2 targets and grid capacity; customer requirements may shift.","dc"]
+];
+const OPPS=[
+["Specialist sustainability capital is still raising","Ambienta V (>€2.5bn) and TPG Rise Climate II show buyers for efficiency and climate-solution businesses.","ambienta"],
+["Energy efficiency as an EBITDA lever","ESOS audits, CBAM costs and power prices make efficiency projects quick paybacks.","esos"],
+["Lighter EU standards lower the cost of good data","The voluntary standard gives mid-market companies one format for lenders and buyers.","esrs"],
+["California filings create a public baseline","Assurance-ready inventories become a differentiator in data rooms.","sb253first"],
+["Physical-risk data for insurance and capex","Large GPs are moving physical risk into ownership; asset-level screens inform premiums.","carlyle"]
+];
+const PORTCO=[
+["Confirm 2027 California Scope 1–2 filings","Every US portfolio company over $1bn revenue doing business in California.","ca-dec8"],
+["Start PFAS supplier declarations","Importers and manufacturers ahead of the TSCA window.","tsca"],
+["Audit consumer green claims in the EU","Generic and offset-based claims are now banned.","ecgt"],
+["Check UK ESOS group qualification","Qualification date 31 Dec 2026.","esos"],
+["Heat-illness programs before summer 2027","No federal rule, but General Duty Clause and seven state standards apply.","osha"]
+];
+const EXIT=[
+["Assurance-ready GHG data","Buyers that report under CSRD, ISSB or SB 253 need your Scope 1–2 and credible Scope 3 estimates.","sb253first"],
+["Quantified environmental liabilities","PFAS and legacy contamination resolved, insured or priced; no open-ended indemnities.","pfascercla"],
+["Defensible claims","Marketing, product and fund claims that match evidence, under EU green-claims and greenwashing enforcement.","ecgt"],
+["Supply-chain traceability","Chain-of-custody evidence for EU-sold products ahead of the forced-labour ban.","flr"],
+["Governance that will survive listing","Cyber, AI and ESG oversight documented at board level for IPO routes (UK SRS, SEC).","uksrs"]
+];
+
+const TAKE=[
+["California is the only live US climate mandate, and it is narrower than planned.","Scope 1–2 reporting is enforceable and survived the Ninth Circuit; Scope 3 and SB 261 are paused. CARB again lets 2027 filings go without assurance. Tell US clients to file, and to build inventories to an assurance standard anyway.","ca-dec8"],
+["SFDR 2.0 is nearly final, so fund positioning for 2027–2029 raises needs a plan now.","Three categories replace the Article 8/9 shorthand from around 2029. Funds marketed in the EU will need evidence of category criteria from portfolio companies.","sfdr2"],
+["Mandates are shrinking; the data requests are not.","CSRD now reaches only very large companies and the SEC rule is being rescinded, yet LPs, lenders and buyers still ask for GHG, safety and governance data. The EU voluntary standard and IFRS S2 are the practical formats.","esrs"],
+["US federal deregulation moves risk to states, courts and the deal table.","PFAS drinking-water rollbacks and a stalled heat rule sit beside an intact PFAS CERCLA designation, TSCA reporting from early 2027, and EEOC scrutiny of DEI. Price these in diligence rather than wait for rules.","pfascercla"],
+["Capital still rewards proven sustainability strategies.","Ambienta V and TPG Rise Climate II closed large funds in Q4. The equity story that works is operational: energy cost, resilience, efficiency, traceability.","ambienta"]
+];
+const TALK=[
+"Which of your US portfolio companies filed under SB 253 in November, and would those numbers pass limited assurance?",
+"Which funds in your 2027–2028 fundraising plan will be marketed in the EU, and which SFDR 2.0 category could each credibly claim?",
+"Where is PFAS in your industrial and real-estate holdings, and what do your R&W policies exclude?",
+"How much of your portfolio decarbonization depends on renewable energy certificates that the Scope 2 revision may discount?",
+"Do any management incentives, loan KPIs or LP reports rely on DEI metrics that counsel has not reviewed since June?",
+"Which consumer and industrial portfolio companies sell into the EU and can show chain of custody for high-risk inputs?"
+];
+
+const LIFE=[
+{n:"Pre-acquisition",k:"s1",items:[
+["ESG screening and deal sourcing","Exclusion lists and sector red flags in the IC memo.","Screens aligned to LP side letters and, for EU-marketed funds, SFDR 2.0 category criteria."],
+["ESG materiality assessment","SASB-based outside-in view of financially material issues.","Double materiality only where CSRD still applies; otherwise materiality tied to the value-creation plan."],
+["ESG due diligence","Red-flag review summarised in the IC paper.","Findings quantified into the model: capex, opex, insurance and working capital."],
+["EHS due diligence","Phase I site assessments plus a compliance audit.","PFAS in scope by default; heat, process safety and contractor safety for industrial targets."],
+["Climate risk assessment","Physical hazard screen for key sites.","Asset-level hazard scores linked to insurance quotes; transition exposure where CBAM or carbon prices bite."],
+["Environmental liabilities and legacy contamination","Phase II where Phase I flags issues.","PFAS CERCLA exposure priced through escrow and indemnity as R&W insurers exclude it."],
+["Regulatory compliance exposure","Permits and enforcement history.","Threshold mapping for SB 253, CSRD, CBAM, ESOS and the EU forced-labour ban."],
+["Reputational and supply-chain risk","Media and sanctions screening.","Tier-2+ supply-chain mapping for forced labour and product-level traceability."]]},
+{n:"Ownership",k:"s2",items:[
+["ESG in the 100-day plan","Policy adoption and a named owner.","GHG baseline, EHS gap closure and data-collection set-up in the first 100 days."],
+["Portfolio company ESG strategy","Generic ESG policy.","Three to five material KPIs linked to EBITDA, risk or exit value."],
+["ESG governance and accountability","Annual board update.","Board-level oversight with a named executive and quarterly KPIs."],
+["Sustainability improvement plans","Ad hoc projects.","Energy, waste and safety programs with payback tracked like other operating initiatives."],
+["ESG KPIs","EDCI metrics collected for the GP.","EDCI as a floor; safety rates, energy intensity and turnover tracked monthly."],
+["Management incentives","DEI and ESG scorecards in bonus plans.","Operational, auditable metrics (safety, energy, retention) after EEOC scrutiny of DEI metrics."],
+["Operational efficiency","Energy audits where required.","Efficiency programs used as an EBITDA lever, supported by ESOS and CBAM cost signals."]]},
+{n:"Exit",k:"s3",items:[
+["ESG exit readiness","ESG section in the information memorandum.","Vendor ESG due diligence report commissioned 12–18 months before sale."],
+["ESG performance documentation","Point-in-time metrics.","Three-year KPI trends with assurance-ready GHG data."],
+["Environmental liabilities and valuation","Disclosed in the data room.","Resolved, insured or quantified before process launch."],
+["Buyer ESG expectations","Questionnaire responses.","Strategic buyers reporting under CSRD, ISSB or SB 253 ask for Scope 1–3 and transition plans."],
+["Sustainability-linked value creation","Narrative claims.","Evidence-based equity story: avoided cost, revenue from efficiency products, resilience."],
+["ESG data availability and quality","Spreadsheets compiled for the sale.","System-generated, auditable data with clear ownership."]]}
+];
+
+const RADAR=[
+{t:"Pre-acquisition ESG due diligence",m:3,dr:"LP side letters, SFDR 2.0 criteria and buyer scrutiny at exit.",who:"Mid-market and large-cap sponsors; EU-marketed funds.",ind:"All, especially industrials, consumer and energy.",svc:"Red-flag ESG DD, quantified findings, SFDR category screening.",q:"Which findings changed price or structure in your last five deals? Who owns ESG findings after signing?",rel:["sfdr2","lps"]},
+{t:"EHS compliance assessments",m:3,dr:"Stalled federal rules shift exposure to General Duty Clause, state rules and buyer diligence.",who:"Industrial, logistics and food portfolio companies.",ind:"Industrials, logistics, food & beverage, energy.",svc:"Compliance audits, permit reviews, heat and process-safety programs.",q:"When was each site last audited? Which states with heat standards do you operate in?",rel:["osha"]},
+{t:"Environmental liability assessments",m:3,dr:"PFAS CERCLA designation stands and R&W insurers exclude PFAS.",who:"Sponsors buying industrial, waste, airport-adjacent and real-estate assets.",ind:"Industrials, real estate, logistics, energy.",svc:"PFAS-scoped Phase I/II, liability quantification, indemnity support.",q:"Did your last Phase I include PFAS? What does your R&W policy exclude?",rel:["pfascercla","pfasmcl"]},
+{t:"Climate risk assessments",m:2,dr:"Large GPs adopting portfolio-wide physical risk; insurers pricing hazards.",who:"Sponsors with asset-heavy portfolios.",ind:"Real estate, logistics, food & beverage, energy.",svc:"Asset-level hazard screening linked to insurance and capex.",q:"Which sites drive most of your insured value? Have premiums moved at renewal?",rel:["carlyle","ninth"]},
+{t:"ESG materiality assessments",m:3,dr:"Omnibus narrowing means companies must decide what to keep.",who:"EU portfolio companies leaving CSRD scope; US companies resetting programs.",ind:"All.",svc:"Financial materiality tied to the value-creation plan.",q:"Which ESG programs would a buyer pay for? Which are compliance-only?",rel:["omnibus"]},
+{t:"Portfolio-wide ESG baselines",m:3,dr:"EDCI cycle, ILPA standardisation and LP questionnaires.",who:"GPs raising funds in 2027–2028.",ind:"All.",svc:"Portfolio baseline, data-quality review, LP reporting pack.",q:"What share of your portfolio has primary GHG data versus estimates?",rel:["ilpa","lps"]},
+{t:"GHG inventories and carbon accounting",m:3,dr:"SB 253 Scope 1–2, CBAM embedded emissions, buyer and lender requests.",who:"US companies over $1bn revenue; EU importers; suppliers to large corporates.",ind:"All; heavy in industrials and tech.",svc:"Inventories, CARB filings, assurance readiness, CBAM data.",q:"Would your 2026 inventory pass limited assurance? Who owns the data?",rel:["ca-dec8","sb253first","cbam"]},
+{t:"Decarbonization roadmaps",m:2,dr:"SBTi V2.0 options, Scope 2 rule changes and power costs.",who:"Portfolio companies with LP-counted net-zero targets.",ind:"Industrials, tech, logistics, real estate.",svc:"Abatement cost curves, procurement strategy, target setting.",q:"How much of your plan relies on certificates? What is the payback on each lever?",rel:["sbti","ghgp"]},
+{t:"ESG strategy development",m:2,dr:"Shift from standalone reporting to value creation.",who:"GPs resetting ESG programs; portfolio companies post-acquisition.",ind:"All.",svc:"Value-linked ESG strategy and KPIs.",q:"Which three ESG issues move EBITDA or exit value for this business?",rel:["bain"]},
+{t:"Portfolio company ESG improvement plans",m:2,dr:"Value-creation framing and exit readiness.",who:"Companies 2–4 years from exit.",ind:"All.",svc:"Improvement roadmaps with payback tracking.",q:"Which improvements could be evidenced before the next sale process?",rel:["ambienta"]},
+{t:"ESG data collection and reporting systems",m:2,dr:"Standard templates (EU voluntary standard, IFRS S2, EDCI) and assurance.",who:"GPs with manual, spreadsheet-based portfolio data.",ind:"All.",svc:"Platform selection, data governance, automation.",q:"How many hours does your annual ESG data collection take? What fails in review?",rel:["esrs","ilpa"]},
+{t:"Regulatory readiness assessments",m:2,dr:"Thresholds moved for CSRD, CSDDD and California; new CBAM, FLR and ESOS dates.",who:"Portfolio companies with EU, UK or California exposure.",ind:"All.",svc:"Applicability mapping and readiness plans.",q:"Which regimes apply to each company today, and which by 2028?",rel:["omnibus","cbam","esos"]},
+{t:"EHS management systems",m:3,dr:"Buyer diligence and insurer expectations; digital EHS adoption.",who:"Industrial and multi-site companies.",ind:"Industrials, logistics, food & beverage, healthcare.",svc:"ISO 45001/14001-aligned systems, digital EHS tools.",q:"Can you show incident trends by site for three years?",rel:["osha"]},
+{t:"ESG exit readiness assessments",m:2,dr:"Buyers reporting under CSRD, ISSB, UK SRS or SB 253.",who:"Companies 12–24 months from sale.",ind:"All.",svc:"Vendor ESG DD, data-room readiness, liability clean-up.",q:"What will a strategic buyer’s ESG team ask in week one?",rel:["uksrs","sb253first"]},
+{t:"Supply chain ESG assessments",m:1,dr:"EU forced-labour ban (Dec 2027), CBAM and green-claims rules.",who:"Consumer, industrial and tech companies selling into the EU.",ind:"Consumer products, food & beverage, industrials, tech.",svc:"Supplier mapping, traceability, human-rights due diligence.",q:"Can you trace your top five inputs to tier 2? What evidence would you show an EU authority?",rel:["flr","ecgt"]},
+{t:"ESG in 100-day plans",m:2,dr:"Sponsors want baselines early to support value creation and exit.",who:"New acquisitions.",ind:"All.",svc:"100-day ESG and EHS workstreams.",q:"What will you measure in the first 100 days, and who owns it?",rel:["ilpa"]}
+];
+const MAT=["","Emerging","Growing","Established"];
+
+const SECTORS=[
+{k:"ind",risks:["PFAS use and releases","Legacy contamination","Process and contractor safety"],regs:["TSCA PFAS reporting (window by 31 Jan 2027)","CBAM for EU importers of metals","EU forced-labour ban (Dec 2027)"],ehs:["Air permits and emissions","Hazardous waste","Machine guarding and lockout"],trends:["Electrification of heat","Customer Scope 3 data requests"],ops:["Energy and compressed-air efficiency","Scrap and yield improvement"],dd:["PFAS-scoped Phase I/II","OSHA citation history","Embedded-carbon exposure"]},
+{k:"ene",risks:["Climate-liability litigation","Methane and fossil exposure","Grid interconnection delays"],regs:["State climate-superfund laws (NY struck down)","PFAS drinking-water limits for utilities","CBAM electricity scope"],ehs:["Process safety","Spill prevention","Contractor safety"],trends:["Data-center power demand","Gas-to-power for AI loads"],ops:["Methane leak detection","Asset reliability"],dd:["Advocacy-campaign exposure","Decommissioning liabilities","PFAS treatment capex"]},
+{k:"hc",risks:["Product safety","Pharmaceutical and medical waste","Data privacy"],regs:["TSCA PFAS for devices and packaging","EU forced-labour ban for supplies (gloves, textiles)"],ehs:["Biohazard and sharps","Sterilant emissions (e.g. ethylene oxide)"],trends:["Healthcare decarbonization pledges","Supply resilience"],ops:["Anesthetic gas and energy reduction"],dd:["Sterilization emissions permits","Quality and recall history"]},
+{k:"fb",risks:["Heat stress in plants and fields","Water scarcity","Supply-chain labour"],regs:["EU green-claims rules","EU forced-labour ban (seafood, cocoa)","Packaging rules"],ehs:["Ammonia refrigeration process safety","Wastewater discharge"],trends:["Regenerative sourcing claims under scrutiny"],ops:["Refrigeration efficiency","Water reuse"],dd:["Wastewater permits","Ammonia PSM compliance","Claims substantiation"]},
+{k:"cp",risks:["Greenwashing","Forced labour in inputs","PFAS in products"],regs:["EU green-claims rules (since 27 Sep 2026)","TSCA PFAS for imported articles","EU forced-labour ban"],ehs:["Warehouse safety","Product safety"],trends:["Packaging and circularity rules"],ops:["Packaging light-weighting","Logistics efficiency"],dd:["Claims inventory","Supplier traceability","PFAS in product lines"]},
+{k:"tech",risks:["Power and water for data centers","Scope 2 accounting changes","Cyber and AI governance"],regs:["GHG Protocol Scope 2 revision","SEC cyber disclosure for IPOs","EU AI Act obligations phasing in"],ehs:["Construction safety","Battery and diesel backup permits"],trends:["Hyperscaler targets under review","24/7 clean power procurement"],ops:["PUE and water-use effectiveness","Heat reuse"],dd:["Power supply contracts","Water stress","Community opposition"]},
+{k:"log",risks:["Heat in warehouses and vehicles","Fleet emissions","Contractor and driver safety"],regs:["SB 253 Scope 1 for fleets","CBAM for freight of covered goods (via customers)","State heat standards"],ehs:["Forklift and dock safety","Fuel storage"],trends:["Fleet electrification","Customer Scope 3 requests"],ops:["Route optimisation","Warehouse solar and cooling"],dd:["Injury rates","Fuel-storage contamination","Fleet transition capex"]},
+{k:"re",risks:["Physical climate risk and insurance","Legacy contamination","Building performance standards"],regs:["PFAS CERCLA for site liability","Local building-emissions laws"],ehs:["Construction safety","Asbestos and lead"],trends:["Insurance repricing in hazard zones","Data-center conversions"],ops:["Energy retrofits","Resilience hardening"],dd:["Phase I with PFAS","Hazard scores and insurance quotes","Retrofit capex"]},
+{k:"bs",risks:["Data privacy and cyber","Workforce and DEI program risk","Client ESG requirements"],regs:["EEOC DEI enforcement priorities","CSRD value-chain data requests"],ehs:["Ergonomics and remote-work safety"],trends:["Clients asking suppliers for emissions data"],ops:["Office energy and travel reduction"],dd:["Cyber posture","HR program legal review","Client contract ESG clauses"]}
+];
+
+const TRENDS=[
+["The evolving role of ESG in private equity","ESG is moving out of standalone reporting and into the operating model: diligence findings in the model, KPIs in the value-creation plan, evidence in the exit data room. Firm reports in 2026 increasingly use value-creation language.","Commentary"],
+["How LP expectations are changing","LPs still weigh ESG in GP selection and want standardised data (EDCI, ILPA templates), but are less interested in policy statements and more in evidence that processes work, as greenwashing cases test operational delivery.","Commentary based on surveys"],
+["Integration versus standalone reporting","With CSRD narrowed and the SEC rule withdrawn, many companies will report less. The firms that keep lean, decision-useful datasets will answer LP, lender and buyer requests faster.","Commentary"],
+["The business case for portfolio-wide programs","Common data, templates and vendors across a portfolio cut cost per company and give the GP comparable benchmarks for value creation and fundraising.","Commentary"],
+["ESG and enterprise value","Value shows up through avoided cost (energy, insurance, liabilities), access to buyers and financing, and fewer price chips in diligence, not through labels.","Commentary"],
+["The future of climate disclosure","Expect a patchwork: IFRS S2 spreading globally, a slimmer ESRS in Europe, California Scope 1–2 in the US, and GHG Protocol changes rippling into all of them from 2027.","Forecast"],
+["AI and ESG reporting","AI tools are being used to extract data from invoices and utility bills, screen documents in diligence and draft disclosures. The control question is assurance: can outputs be traced to source evidence?","Commentary"],
+["The changing regulatory landscape","Simplification in the EU and deregulation at US federal level coexist with tougher product rules (forced labour, green claims, CBAM) and active state and court activity.","Commentary"],
+["Sustainability-linked financing","Fund-level and company-level sustainability-linked loans continue, but lenders want material, measurable KPIs; DEI-based KPIs face US legal scrutiny.","Commentary"],
+["ESG-related M&A trends","Energy transition and data-center power are large PE themes; specialist environmental funds closed large vehicles in Q4 2026.","Fact-based commentary"],
+["The future of ESG due diligence","Narrower, deeper and quantified: PFAS, physical climate risk, supply-chain traceability and cyber, each translated into price, structure or 100-day actions.","Forecast"]
+];
+const NEXT=[
+["Jan–Mar 2027","SFDR 2.0 formal votes and Official Journal publication","Fixes the categories and the two-year clock for EU fund marketing.","sfdr2"],
+["By 31 Jan 2027","TSCA PFAS reporting window opens","Importers and manufacturers need 2011–2022 data.","tsca"],
+["Q1 2027","District court action on SB 253 Scope 3 and SB 261; CARB rules for 2027+","Defines the 2027 California obligation.","ninth"],
+["2027","SEC final rescission or Eighth Circuit vacatur","Formally ends the federal climate rule.","sec"],
+["2027","EPA final PFAS drinking-water rules; D.C. Circuit ruling on CERCLA designation","Sets utility capex and site liability.","pfascercla"],
+["2027","GHG Protocol second Scope 2 consultation and final standard","Could restate market-based Scope 2 claims.","ghgp"],
+["Feb–Sep 2027","CBAM certificate sales and first annual declaration","First cash cost of embedded carbon.","cbam"],
+["By 19 Mar 2027","National transposition of CSRD changes","Confirms who is in scope country by country.","omnibus"],
+["By mid-2027","Supreme Court decision in Suncor v. Boulder County","Shapes state climate-liability claims.","nysf"],
+["Through 2027","EEOC action on DEI and the EEO-1 reporting proposal","Affects US workforce data and programs.","eeoc"]
+];
+
+const FIRMS=[
+["Ambienta","Fund V closed at more than €2.5bn","2026-12-02","Environmental mid-cap buyout","Specialist sustainability capital still raising at scale","Fact (press coverage)","ambienta"],
+["TPG","Rise Climate II and Global South Initiative closed, $10.4bn","2026-10-30","Climate and energy transition","More buyers for climate-solution businesses","Fact (adviser release)","tpg"],
+["Apollo","2025 Sustainability Report","2026-06","Credit and equity; transition finance","Benchmark for transition-capital criteria","Self-reported","apollo"],
+["Apollo, Blackstone, KKR, Carlyle","Graded B, C, D and D by an advocacy scorecard","2026-09","Energy portfolios","LP and campaign pressure on fossil holdings","Advocacy commentary","pecr"],
+["KKR","2025 sustainability reporting suite; $52bn+ climate investment since 2010","2026-06","Multi-sector","Benchmark for GP disclosure","Self-reported","kkr"],
+["Carlyle","Firmwide physical climate risk approach","2026-06","Multi-sector","Physical risk moving into ownership","Self-reported","carlyle"],
+["Bain Capital","Sustainability report framed around value creation","2026-06","Multi-sector","ESG recast as value creation and workforce","Self-reported","bain"],
+["Blackstone","No firm disclosure captured in this snapshot; scorecard attributes high emissions to gas power and pipeline holdings","2026-09","Energy, real estate, data centers","Monitor energy and data-center ESG exposure","Advocacy commentary","pecr"],
+["Advent International","No verified 2026 development captured in this snapshot","","Multi-sector","Monitor firm newsroom","Not captured",""],
+["Warburg Pincus","No verified 2026 development captured in this snapshot","","Multi-sector","Monitor firm newsroom","Not captured",""],
+["Private equity, sector-wide","$45.7bn into US data centers in 2025","2026-05-12","Technology, power, real estate","Energy, water and community risk in diligence","Fact (S&P Global)","dc"]
+];
+
+const FIRMLINKS={"Advent International":"https://www.adventinternational.com/","Warburg Pincus":"https://warburgpincus.com/"};
+
+const TOPICS={
+regulations:{c:"reg",h:"ESG regulations & reporting",p:"Mandatory requirements, voluntary frameworks and market expectations, with status and deadlines."},
+climate:{c:"clim",h:"Climate risk & decarbonization",p:"Carbon accounting, targets, carbon pricing and how climate reaches the P&L."},
+ehs:{c:"ehs",h:"EHS & operational risk",p:"Material environmental, health and safety issues across portfolio companies."},
+"data-ai":{c:"data",h:"ESG data, technology & AI",p:"Data platforms, AI in reporting and diligence, data quality, cyber and digital-infrastructure exposure."},
+social:{c:"soc",h:"Social & human capital",p:"Workforce safety, labour practices, human rights and the shifting DEI landscape."},
+governance:{c:"gov",h:"Governance & responsible investment",p:"GP and LP expectations, greenwashing, reporting standards and accountability."}
+};
+
+const ROUTES=[["overview","Overview"],["briefing","Weekly briefing"],["all","All developments"],["regulations","Regulations"],["lifecycle","Deal lifecycle"],["climate","Climate"],["ehs","EHS"],["data-ai","Data & AI"],["social","Social"],["governance","Governance"],["firms","PE firms"],["radar","Opportunity radar"],["sectors","Sectors"],["outlook","Outlook"],["saved","Saved"]];
+
+/* helpers */
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const pd=s=>{const [y,m,d]=String(s).split("-").map(Number);return new Date(y,(m||1)-1,d||1)};
+const fd=s=>{if(!s)return"";const p=String(s).split("-");const dt=pd(s);return p.length===3?`${dt.getDate()} ${MON[dt.getMonth()]} ${dt.getFullYear()}`:p.length===2?`${MON[dt.getMonth()]} ${dt.getFullYear()}`:p[0]};
+const TODAY=(()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())})();
+const days=(a,b)=>Math.round((b-a)/864e5);
+const isNew=it=>String(it.d).split("-").length===3&&days(pd(it.d),TODAY)<=14&&days(pd(it.d),TODAY)>=0;
+const byId=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
+ITEMS.sort((a,b)=>pd(b.d)-pd(a.d));
+
+let saved=new Set();
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+saved=new Set(store.get("pe-esg-saved",[]));
+let F=Object.assign({cat:"",sec:"",st:"",ap:"",ob:"",rec:"",sv:false},store.get("pe-esg-filters",{}));
+let Q="";
+let sectorSel=store.get("pe-esg-sector","ind");
+
+const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),1800)};
+const chip=s=>`<span class="chip s-${s}">${ST[s]}</span>`;
+const starSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8 6.8 19.6l1-5.8L3.5 9.7l5.9-.8Z"/></svg>';
+
+function card(it,open){
+  const on=saved.has(it.id);
+  return `<article class="it" id="it-${esc(it.id)}">
+  <div class="top">${chip(it.s)}<span class="tag">${esc(CAT[it.c])}</span><span class="small muted">${esc(fd(it.d))}</span>${isNew(it)?'<span class="new">New</span>':""}<span class="sp"></span>
+  <button class="star" type="button" data-save="${esc(it.id)}" aria-pressed="${on}" aria-label="${on?"Remove from saved":"Save development"}">${starSvg}<span>${on?"Saved":"Save"}</span></button></div>
+  <details${open?" open":""}><summary><h3>${esc(it.t)}</h3><p class="sum">${esc(it.sum)}</p>
+  <div class="top" style="margin-top:8px"><span class="tag">Applies to: ${esc(it.a)}</span><span class="tag">${esc(it.o)}</span><span class="tag">${esc(it.f)}</span></div>
+  <span class="more">Full brief</span></summary>
+  <dl>
+  <dt>Why it matters</dt><dd>${esc(it.why)}</dd>
+  <dt>Investment implications</dt><dd>${esc(it.inv)}</dd>
+  <dt>Regulatory implications</dt><dd>${esc(it.reg)}</dd>
+  <dt>Consulting relevance</dt><dd>${esc(it.con)}</dd>
+  <dt>Recommended action</dt><dd>${esc(it.act)}</dd>
+  <dt>Sectors</dt><dd>${it.sec.length===ALL.length?"All sectors":it.sec.map(s=>esc(SEC[s])).join(", ")}</dd>
+  <dt>Source</dt><dd>${it.src.map(([l,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`).join("<br>")}</dd>
+  </dl>
+  <p style="margin-top:12px"><button class="btn" type="button" data-copy="${esc(it.id)}">Copy brief</button></p>
+  </details></article>`;
+}
+function briefText(it){return [`Headline: ${it.t}`,`Date: ${fd(it.d)}`,`Category: ${CAT[it.c]}`,`Status: ${ST[it.s]} · ${it.o} · ${it.f}`,`Summary: ${it.sum}`,`Why it matters: ${it.why}`,`Investment implications: ${it.inv}`,`Regulatory implications: ${it.reg}`,`Consulting relevance: ${it.con}`,`Recommended action: ${it.act}`,`Source: ${it.src.map(s=>s[0]+" "+s[1]).join("; ")}`].join("\n")}
+
+function mini(id,extra){const it=byId[id];if(!it)return"";return `<a href="#item-${esc(id)}" data-go="${esc(id)}"><div class="m">${chip(it.s)}<span>${esc(fd(it.d))}</span></div><h4>${esc(extra||it.t)}</h4></a>`}
+
+function match(it){
+  if(Q){const h=[it.t,it.sum,it.why,it.inv,it.reg,it.con,it.act,CAT[it.c],it.o,it.a,...it.sec.map(s=>SEC[s])].join(" ").toLowerCase();if(!Q.toLowerCase().split(/\s+/).every(w=>h.includes(w)))return false}
+  if(F.cat&&it.c!==F.cat)return false;
+  if(F.sec&&!it.sec.includes(F.sec))return false;
+  if(F.st&&it.s!==F.st)return false;
+  if(F.ap&&!(it.a===F.ap||it.a==="Both"||(F.ap==="Both"&&it.a==="Both")))return false;
+  if(F.ob){const o=it.o.toLowerCase();const m={man:o.startsWith("mandatory"),vol:o.includes("voluntary"),mkt:o.includes("market expectation"),prop:/propos|agreed|pending|paused|enjoin|stayed|struck|challenged/.test(o)};if(!m[F.ob])return false}
+  if(F.rec){if(days(pd(it.d),TODAY)>Number(F.rec))return false}
+  if(F.sv&&!saved.has(it.id))return false;
+  return true;
+}
+function opts(o,v,all){return `<option value="">${all}</option>`+Object.entries(o).map(([k,l])=>`<option value="${k}"${k===v?" selected":""}>${esc(l)}</option>`).join("")}
+function filterUI(lockCat){
+  return `<div class="filters">
+  ${lockCat?"":`<div><label for="f-cat">Topic</label><select id="f-cat">${opts(CAT,F.cat,"All topics")}</select></div>`}
+  <div><label for="f-sec">Sector</label><select id="f-sec">${opts(SEC,F.sec,"All sectors")}</select></div>
+  <div><label for="f-st">Status</label><select id="f-st">${opts(ST,F.st,"Any status")}</select></div>
+  <div><label for="f-ap">Applies to</label><select id="f-ap">${opts({"PE firms":"PE firms","Portfolio cos":"Portfolio companies","Both":"Both"},F.ap,"Anyone")}</select></div>
+  <div><label for="f-ob">Obligation</label><select id="f-ob">${opts({man:"Mandatory",vol:"Voluntary framework",mkt:"Market expectation",prop:"Proposed, pending or challenged"},F.ob,"Any")}</select></div>
+  <div><label for="f-rec">Published within</label><select id="f-rec">${opts({"7":"Last 7 days","30":"Last 30 days","90":"Last 90 days","365":"Last 12 months"},F.rec,"Any time")}</select></div>
+  </div>`;
+}
+function feed(lockCat){
+  const cat0=F.cat; if(lockCat)F.cat=lockCat;
+  const rows=ITEMS.filter(match); if(lockCat)F.cat=cat0;
+  return `${filterUI(lockCat)}<div class="fbar"><span>${rows.length} of ${lockCat?ITEMS.filter(i=>i.c===lockCat).length:ITEMS.length} developments${Q?` matching “${esc(Q)}”`:""}</span>
+  <span style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><label class="chk"><input type="checkbox" id="f-sv"${F.sv?" checked":""}> Saved only</label><button class="btn" type="button" id="f-reset">Clear filters</button></span></div>
+  <div class="list" id="list">${rows.length?rows.map(i=>card(i)).join(""):'<div class="empty">No developments match these filters. Clear a filter or the search.</div>'}</div>`;
+}
+
+/* views */
+function vOverview(){
+  const cnt=Object.fromEntries(Object.keys(ST).map(k=>[k,ITEMS.filter(i=>i.s===k).length]));
+  const months=MON.map((m,i)=>ITEMS.filter(it=>{const p=String(it.d).split("-");return p[0]==="2026"&&p.length>1&&Number(p[1])===i+1}).length);
+  const mx=Math.max(...months,1);
+  const up=DEADLINES.filter(d=>pd(d[0])>=TODAY).slice(0,6);
+  const top=ITEMS.filter(i=>i.top).slice(0,5);
+  return `<section class="pulse">
+  <div>
+    <p class="small muted">ESG industry pulse, December 2026</p>
+    <h2 class="lede" style="margin-top:6px">Mandates are narrowing; LP, lender and buyer demands for ESG evidence are not.</h2>
+    <p style="margin-top:12px;max-width:62ch">The EU cut CSRD and CSDDD scope, the SEC is rescinding its climate rule and California has paused Scope 3. At the same time, PFAS liability, EU product rules (forced labour, green claims, CBAM) and LP scrutiny are tightening. The work is shifting from reporting volume to decision-useful data, quantified diligence and operational value.</p>
+    <div class="legend">${Object.keys(ST).map(k=>`<span style="white-space:nowrap;display:inline-flex;gap:6px;align-items:center;margin-right:8px">${chip(k)}<span class="small muted">${cnt[k]}</span></span>`).join("")}</div>
+  </div>
+  <div class="card">
+    <h3>Tracked developments by month, 2026</h3>
+    <div class="cols" aria-label="Developments per month">${months.map((v,i)=>`<div><span>${v||""}</span><i class="${i===11?"cur":""}" style="height:${v/mx*100}%"></i></div>`).join("")}</div>
+    <div class="colx">${MON.map(m=>`<span>${m[0]}</span>`).join("")}</div>
+    <p class="note">Count of items in this snapshot by the month of the development. Older items still relevant (TCFD, SEC cyber rules) are excluded from the chart.</p>
+  </div>
+  </section>
+  <section class="grid g4">${KPIS.map(([v,l,s,id])=>`<div class="card kpi"><div class="v">${esc(v)}</div><div class="l">${esc(l)}</div><div class="s">${esc(s)} · <a href="#item-${id}" data-go="${id}">detail</a></div></div>`).join("")}</section>
+  <section>
+    <div class="sh"><h2>Top five headlines</h2><p>Most relevant recent developments for sponsors and portfolio companies</p></div>
+    <div class="list">${top.map(i=>card(i)).join("")}</div>
+  </section>
+  <section class="grid g2">
+    <div class="card"><div class="sh"><h2>Coming deadlines</h2><p>Days from today</p></div><div class="dl">${up.map(([d,t,id,e])=>`<div class="r"><span class="dd">${esc(fd(d))}</span><a href="#item-${id}" data-go="${id}" style="color:var(--ink)">${esc(t)}</a><span class="cd">${e?"expected · ":""}${days(TODAY,pd(d))} days</span></div>`).join("")}</div></div>
+    <div class="card"><div class="sh"><h2>Regulatory watch</h2><p><a href="#regulations">Full watchlist</a></p></div>${regTable(WATCH.filter(w=>["sfdr2","ca-dec8","ninth","omnibus","pfascercla","tsca","flr","sec"].includes(w[6])).slice(0,8),true)}</div>
+  </section>
+  <section class="grid g3">
+    <div class="card"><div class="sh"><h2>Emerging investment risks</h2></div><div class="mini">${RISKS.map(([h,p,id])=>`<div>${mini(id,h)}<p class="small muted">${esc(p)}</p></div>`).join("")}</div></div>
+    <div class="card"><div class="sh"><h2>Emerging opportunities</h2></div><div class="mini">${OPPS.map(([h,p,id])=>`<div>${mini(id,h)}<p class="small muted">${esc(p)}</p></div>`).join("")}</div></div>
+    <div class="card"><div class="sh"><h2>Portfolio company watch</h2></div><div class="mini">${PORTCO.map(([h,p,id])=>`<div>${mini(id,h)}<p class="small muted">${esc(p)}</p></div>`).join("")}</div></div>
+  </section>
+  <section class="grid g2">
+    <div class="card"><div class="sh"><h2>Exit readiness</h2><p>What buyers, lenders and IPO investors now check</p></div><div class="mini">${EXIT.map(([h,p,id])=>`<div>${mini(id,h)}<p class="small muted">${esc(p)}</p></div>`).join("")}</div></div>
+    <div class="card"><div class="sh"><h2>Weekly takeaway</h2><p><a href="#briefing">Five-minute briefing</a></p></div><ol class="take">${TAKE.map(([h])=>`<li><span>${esc(h)}</span></li>`).join("")}</ol></div>
+  </section>`;
+}
+function regTable(rows,short){
+  return `<div class="tbl"><table class="stack"><thead><tr><th>Regime</th>${short?"":"<th>Jurisdiction</th>"}<th>Status</th><th>Applies to</th>${short?"":"<th>Type</th>"}<th>Next milestone</th></tr></thead><tbody>${rows.map(([n,j,s,a,t,nx,id])=>`<tr><td><a class="lnk" href="#item-${id}" data-go="${id}">${esc(n)}</a></td>${short?"":`<td>${esc(j)}</td>`}<td class="dir ${DIR[s]||""}">${esc(s)}</td><td>${esc(a)}</td>${short?"":`<td>${esc(t)}</td>`}<td>${esc(nx)}</td></tr>`).join("")}</tbody></table></div>`;
+}
+function vBriefing(){
+  const cad=k=>ITEMS.filter(i=>i.cad===k).slice(0,6).map(i=>`<div>${mini(i.id)}</div>`).join("");
+  return `<section><div class="sh"><h2>Weekly briefing, week ending 21 Dec 2026</h2><p>Five minutes: what matters most and why</p></div>
+  <ol class="take">${TAKE.map(([h,p,id])=>`<li><div><b>${esc(h)}</b><p style="margin-top:4px">${esc(p)}</p><p class="small" style="margin-top:4px"><a href="#item-${id}" data-go="${id}">Open the brief</a></p></div></li>`).join("")}</ol>
+  <p class="note">No tracked development is dated 14–21 Dec 2026. The newest items are the SFDR 2.0 final text (11 Dec), Meta’s emissions disclosure (week of 7 Dec) and CARB’s enforcement notice (8 Dec).</p></section>
+  <section class="card"><div class="sh"><h2>What to discuss with PE clients now</h2></div><ul class="plain">${TALK.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></section>
+  <section><div class="sh"><h2>By cadence</h2><p>How developments are sorted for daily, weekly and monthly review</p></div>
+  <div class="grid g3">
+   <div class="card"><h3>Daily</h3><p class="small muted" style="margin:4px 0 10px">Regulatory moves, enforcement, major firm announcements</p><div class="mini">${cad("Daily")}</div></div>
+   <div class="card"><h3>Weekly</h3><p class="small muted" style="margin:4px 0 10px">Top regulatory developments, risks, portfolio company issues</p><div class="mini">${cad("Weekly")}</div></div>
+   <div class="card"><h3>Monthly</h3><p class="small muted" style="margin:4px 0 10px">Market trends, regulatory outlook, benchmarking, diligence expectations</p><div class="mini">${cad("Monthly")}</div></div>
+  </div></section>
+  <section class="card"><div class="sh"><h2>Monthly view, December 2026</h2></div>
+  <div style="display:grid;gap:10px">
+  <p><b>Market trends.</b> Capital continues to flow to specialist climate and efficiency strategies (Ambienta V, TPG Rise Climate II) and to data-center power, while advocacy pressure on fossil-heavy portfolios grows.</p>
+  <p><b>Regulatory outlook.</b> Q1 2027 brings SFDR 2.0 adoption, the TSCA PFAS reporting window, CBAM certificate sales and CSRD transposition. California’s 2027 rules and the Scope 3 litigation are the US items to watch.</p>
+  <p><b>PE industry benchmarking.</b> Large GPs report physical risk programs (Carlyle), climate investment totals (KKR, self-reported) and value-creation framing (Bain Capital). Use these as the bar LPs compare mid-market managers against.</p>
+  <p><b>Emerging diligence expectations.</b> PFAS in every environmental scope, physical risk tied to insurance, supply-chain traceability for EU sales, and legal review of DEI-related programs.</p>
+  <p><b>Strategic consulting opportunities.</b> GHG inventories built to assurance standard, regulatory applicability mapping after Omnibus I, supply-chain traceability, and exit-readiness reviews. See the <a href="#radar">opportunity radar</a>.</p>
+  </div></section>`;
+}
+function vTopic(key){
+  const T=TOPICS[key];
+  const extra={regulations:vRegExtra,climate:vClimExtra,ehs:vEhsExtra,"data-ai":vDataExtra,social:vSocExtra,governance:vGovExtra}[key];
+  return `<section><div class="sh"><h2>${esc(T.h)}</h2><p>${esc(T.p)}</p></div>${extra?extra():""}</section>
+  <section><div class="sh"><h2>Developments</h2></div>${feed(T.c)}</section>`;
+}
+function vRegExtra(){
+  return `<p style="margin-bottom:12px;max-width:72ch">Status uses five states: proposed, finalised, delayed, challenged or effective. “Type” separates mandatory requirements from voluntary frameworks and market expectations.</p>${regTable(WATCH)}`;
+}
+function vClimExtra(){
+  const rows=[["Operating costs","Energy prices, EU ETS and CBAM costs, heat-related productivity loss","Efficiency, on-site generation, procurement strategy"],["Capital expenditure","Electrification, efficiency retrofits, resilience hardening, PFAS treatment at utilities","Payback-ranked abatement plans"],["Insurance","Premiums and coverage limits in wildfire, flood and wind zones","Asset-level hazard data shared with insurers"],["Supply chain","Disruption, supplier carbon cost pass-through, customer Scope 3 requirements","Supplier engagement and dual sourcing"],["Enterprise value","Buyer multiples, financing terms, stranded-asset and liability risk","Assurance-ready data and a credible transition plan"]];
+  return `<div class="tbl"><table class="stack"><thead><tr><th>Where climate hits</th><th>Drivers now</th><th>What protects value</th></tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td>${i?esc(c):`<b>${esc(c)}</b>`}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+  <p class="note">Scope 1 is direct emissions, Scope 2 purchased energy, Scope 3 the value chain. California requires Scope 1–2 from large companies; Scope 3 is paused there but still requested by LPs, lenders and corporate buyers.</p>`;
+}
+function vEhsExtra(){
+  return `<div class="tbl"><table class="stack"><thead><tr><th>Sector</th><th>Material EHS issues</th><th>Diligence focus</th></tr></thead><tbody>${SECTORS.map(s=>`<tr><td><b>${esc(SEC[s.k])}</b></td><td>${esc(s.ehs.join("; "))}</td><td>${esc(s.dd.join("; "))}</td></tr>`).join("")}</tbody></table></div>`;
+}
+function vDataExtra(){
+  const st=[["Spreadsheets","Annual manual collection, estimates, no audit trail"],["Platform","Portfolio ESG software, templates (EDCI, EU voluntary standard)"],["Assured data","Controls, evidence trail, limited assurance on GHG"],["AI-assisted","Automated extraction from bills and invoices, document screening in diligence, with human review"]];
+  return `<div class="grid g4">${st.map(([h,p],i)=>`<div class="card"><p class="small muted">Stage ${i+1}</p><h3 style="margin-top:4px">${esc(h)}</h3><p class="small" style="margin-top:6px">${esc(p)}</p></div>`).join("")}</div>
+  <p class="note">Analyst framework (commentary). The practical goal for most GPs is stage 3 for GHG and safety data before the next fundraise or exit. AI tools reduce collection effort but outputs must trace to source evidence to pass assurance. EU AI Act obligations are phasing in; check the <a href="https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai" target="_blank" rel="noopener">current Commission timetable</a> for portfolio companies that build or deploy AI.</p>`;
+}
+function vSocExtra(){
+  return `<div class="grid g3">
+  <div class="card"><h3>Material now</h3><ul class="plain small" style="margin-top:6px"><li>Workforce safety and heat</li><li>Forced labour in supply chains</li><li>Retention and turnover in frontline roles</li><li>Product safety and consumer protection</li></ul></div>
+  <div class="card"><h3>Shifting</h3><ul class="plain small" style="margin-top:6px"><li>DEI programs under US enforcement scrutiny</li><li>EEO-1 demographic reporting may end (proposal)</li><li>Human-rights due diligence via EU product rules rather than CSDDD for most companies</li></ul></div>
+  <div class="card"><h3>KPIs that hold up</h3><ul class="plain small" style="margin-top:6px"><li>Injury rates (TRIR, LTIR) by site</li><li>Voluntary turnover and time-to-fill</li><li>Training hours and internal promotion</li><li>Supplier audit coverage for high-risk inputs</li></ul></div></div>`;
+}
+function vGovExtra(){
+  const r=[["GPs","Lean ESG programs focused on value creation; standard LP reporting (ILPA, EDCI); evidence that stated policies operate","Fund-level greenwashing enforcement; SFDR 2.0 categories for EU funds"],["LPs","ESG credentials still weigh in manager selection; prefer data and evidence over policy statements","Some US LPs face political pressure; European LPs keep exclusion and climate requirements"],["Portfolio leadership","Board oversight of a few material KPIs; claims substantiated; incentives on auditable metrics","DEI-linked metrics need legal review; green-claims rules for consumer brands"]];
+  return `<div class="tbl"><table class="stack"><thead><tr><th>Who</th><th>Expectation now</th><th>Pressure point</th></tr></thead><tbody>${r.map(x=>`<tr><td><b>${esc(x[0])}</b></td><td>${esc(x[1])}</td><td>${esc(x[2])}</td></tr>`).join("")}</tbody></table></div><p class="note">Analyst synthesis (commentary) drawing on the governance developments below. PRI and ILPA resources: <a href="https://www.unpri.org/" target="_blank" rel="noopener">unpri.org</a>, <a href="https://ilpa.org/" target="_blank" rel="noopener">ilpa.org</a>.</p>`;
+}
+function vLifecycle(){
+  return `<section><div class="sh"><h2>ESG across the investment lifecycle</h2><p>Analyst framework: standard practice today versus what leading sponsors and buyers now expect</p></div>
+  <div class="grid g3">${LIFE.map(st=>`<div class="card stage ${st.k}"><h3>${esc(st.n)}</h3>${st.items.map(([h,now,em])=>`<div class="topic"><h4>${esc(h)}</h4><p><span class="muted">Now:</span> ${esc(now)}</p><p class="em"><span class="muted">Emerging:</span> ${esc(em)}</p></div>`).join("")}</div>`).join("")}</div>
+  <p class="note">Commentary based on the developments tracked in this dashboard. Not survey data.</p></section>
+  <section><div class="sh"><h2>Related developments</h2></div><div class="list">${["pfascercla","tsca","flr","sfdr2","sb253first","ecgt"].map(id=>card(byId[id])).join("")}</div></section>`;
+}
+function vFirms(){
+  return `<section><div class="sh"><h2>PE firm & portfolio intelligence</h2><p>Firm-reported figures are self-reported and are not treated as verified performance</p></div>
+  <div class="tbl"><table class="stack"><thead><tr><th>Firm</th><th>Development</th><th>Date</th><th>Sector</th><th>Implication</th><th>Basis</th></tr></thead><tbody>
+  ${FIRMS.map(([f,dv,d,s,imp,b,id])=>`<tr><td><b>${esc(f)}</b></td><td>${id?`<a href="#item-${id}" data-go="${id}">${esc(dv)}</a>`:FIRMLINKS[f]?`${esc(dv)} · <a href="${FIRMLINKS[f]}" target="_blank" rel="noopener">firm site</a>`:esc(dv)}</td><td>${esc(fd(d))}</td><td>${esc(s)}</td><td>${esc(imp)}</td><td>${esc(b)}</td></tr>`).join("")}
+  </tbody></table></div></section>
+  <section><div class="sh"><h2>Firm developments</h2></div>${feed("firm")}</section>`;
+}
+function vRadar(){
+  return `<section><div class="sh"><h2>ESG consulting opportunity radar</h2><p>Where demand for ESG and EHS services is building, and what to ask</p></div>
+  <div class="grid g4" style="margin-bottom:16px">${[1,2,3].map(m=>`<div class="card kpi"><div class="v">${RADAR.filter(r=>r.m===m).length}</div><div class="l">${MAT[m]} opportunities</div></div>`).join("")}</div>
+  <div class="grid g2">${RADAR.map(r=>`<div class="card rad"><div style="display:flex;justify-content:space-between;gap:10px;align-items:start"><h3>${esc(r.t)}</h3><span class="mat" title="${MAT[r.m]}">${[1,2,3].map(i=>`<i class="${i<=r.m?"on":""}"></i>`).join("")} ${MAT[r.m]}</span></div>
+  <div class="f"><b>Demand driver</b>${esc(r.dr)}</div>
+  <div class="f"><b>Who is affected</b>${esc(r.who)}</div>
+  <div class="f"><b>Most exposed industries</b>${esc(r.ind)}</div>
+  <div class="f"><b>Services</b>${esc(r.svc)}</div>
+  <div class="f"><b>Questions for clients</b>${esc(r.q)}</div>
+  <div class="f"><b>Linked developments</b>${r.rel.map(id=>`<a href="#item-${id}" data-go="${id}">${esc(byId[id].t)}</a>`).join("<br>")}</div></div>`).join("")}</div>
+  <p class="note">Maturity is an analyst judgement: emerging (new demand, few providers), growing (demand rising with new rules or buyer expectations), established (routine in deals).</p></section>`;
+}
+function vSectors(){
+  const s=SECTORS.find(x=>x.k===sectorSel)||SECTORS[0];
+  const rel=ITEMS.filter(i=>i.sec.includes(s.k)&&i.sec.length<ALL.length);
+  const f=(h,a)=>`<div class="card"><h3>${h}</h3><ul class="plain small" style="margin-top:6px">${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`;
+  return `<section><div class="sh"><h2>Sector-specific ESG intelligence</h2><p>Pick a portfolio sector</p></div>
+  <div class="secnav">${SECTORS.map(x=>`<button class="pill" type="button" data-sector="${x.k}" aria-pressed="${x.k===s.k}">${esc(SEC[x.k])}</button>`).join("")}</div>
+  <h2 style="margin:6px 0 12px">${esc(SEC[s.k])}</h2>
+  <div class="grid g3">${f("Top ESG risks",s.risks)}${f("Emerging regulatory requirements",s.regs)}${f("Key EHS compliance",s.ehs)}${f("Material sustainability trends",s.trends)}${f("Operational improvements",s.ops)}${f("Due diligence considerations",s.dd)}</div>
+  <p class="note">Sector notes are analyst commentary; linked developments carry sources.</p></section>
+  <section><div class="sh"><h2>Sector-specific developments</h2><p>${rel.length} tracked items (cross-sector items are under each topic)</p></div><div class="list">${rel.map(i=>card(i)).join("")||'<div class="empty">No sector-specific items in this snapshot.</div>'}</div></section>`;
+}
+function vOutlook(){
+  return `<section><div class="sh"><h2>Market trends & what’s next</h2><p>Forward-looking analysis; labelled as commentary or forecast</p></div>
+  <div class="grid g2">${TRENDS.map(([h,p,l])=>`<div class="card"><div style="display:flex;justify-content:space-between;gap:10px"><h3>${esc(h)}</h3><span class="tag">${esc(l)}</span></div><p class="small" style="margin-top:6px">${esc(p)}</p></div>`).join("")}</div></section>
+  <section><div class="sh"><h2>What to watch next</h2><p>Developments likely to matter over the next 3–12 months</p></div>
+  <div class="card tl">${NEXT.map(([w,h,p,id])=>`<div class="r"><span class="w">${esc(w)}</span><div><h4><a href="#item-${id}" data-go="${id}" style="color:var(--ink)">${esc(h)}</a></h4><p class="muted">${esc(p)}</p></div></div>`).join("")}</div></section>`;
+}
+function vSaved(){
+  const rows=ITEMS.filter(i=>saved.has(i.id));
+  return `<section><div class="sh"><h2>Saved developments</h2><p>Stored in this browser only</p></div>
+  ${rows.length?`<p style="margin-bottom:12px"><button class="btn pri" type="button" id="copysaved">Copy all saved briefs</button></p><div class="list">${rows.map(i=>card(i)).join("")}</div>`:'<div class="empty">Nothing saved yet. Use Save on any development to keep it here.</div>'}</section>`;
+}
+function vAll(){return `<section><div class="sh"><h2>All developments</h2><p>Search, filter and save across every topic</p></div>${feed("")}</section>`}
+
+const VIEWS={overview:vOverview,briefing:vBriefing,all:vAll,regulations:()=>vTopic("regulations"),lifecycle:vLifecycle,climate:()=>vTopic("climate"),ehs:()=>vTopic("ehs"),"data-ai":()=>vTopic("data-ai"),social:()=>vTopic("social"),governance:()=>vTopic("governance"),firms:vFirms,radar:vRadar,sectors:vSectors,outlook:vOutlook,saved:vSaved};
+
+let route="overview",focus=null;
+function tabs(){
+  $("#tablist").innerHTML=ROUTES.map(([k,l])=>`<a href="#${k}" ${k===route?'aria-current="page"':""}>${esc(l)}${k==="saved"&&saved.size?` <span class="n">${saved.size}</span>`:""}</a>`).join("");
+  const cur=$("#tablist a[aria-current]");cur&&cur.scrollIntoView({block:"nearest",inline:"nearest"});
+}
+function counts(){
+  const n=ITEMS.filter(isNew).length;
+  $("#newcount").innerHTML=`<b>${n}</b> new in the last 14 days`;
+  $("#savedcount").innerHTML=`<b>${saved.size}</b> saved`;
+  const age=days(SNAP,TODAY);
+  if(age>7){$("#stale").hidden=false;$("#staletxt").textContent=`This snapshot is ${age} days old. Developments after 21 Dec 2026 are not included; ask for a refresh before relying on it.`}
+}
+function render(){
+  const h=location.hash.slice(1);
+  if(h.startsWith("item-")){const id=h.slice(5);if(byId[id]){focus=id;route=route==="overview"?"all":route}}
+  else route=VIEWS[h]?h:"overview";
+  if(Q&&!["all","regulations","climate","ehs","data-ai","social","governance","firms"].includes(route)){Q="";$("#q").value=""}
+  tabs();counts();
+  $("#view").innerHTML=VIEWS[route]();
+  if(focus){let el=document.getElementById("it-"+focus);if(!el){F={cat:"",sec:"",st:"",ap:"",ob:"",rec:"",sv:false};Q="";$("#q").value="";route="all";history.replaceState(null,"","#all");tabs();$("#view").innerHTML=VIEWS.all();el=document.getElementById("it-"+focus)}
+    if(el){el.querySelector("details").open=true;el.scrollIntoView({block:"start"});el.style.outline="2px solid var(--olive)";setTimeout(()=>el.style.outline="",1600)}focus=null}
+}
+function go(id){focus=id;if(!["all","regulations","climate","ehs","data-ai","social","governance","firms"].includes(route)){route="all";history.replaceState(null,"","#all")}render()}
+
+document.addEventListener("click",e=>{
+  const s=e.target.closest("[data-save]");
+  if(s){const id=s.dataset.save;saved.has(id)?saved.delete(id):saved.add(id);store.set("pe-esg-saved",[...saved]);document.querySelectorAll(`[data-save="${id}"]`).forEach(b=>{const on=saved.has(id);b.setAttribute("aria-pressed",on);b.querySelector("span").textContent=on?"Saved":"Save";b.setAttribute("aria-label",on?"Remove from saved":"Save development")});tabs();counts();toast(saved.has(id)?"Saved":"Removed from saved");if(route==="saved")render();return}
+  const c=e.target.closest("[data-copy]");
+  if(c){const t=briefText(byId[c.dataset.copy]);navigator.clipboard?.writeText(t).then(()=>toast("Brief copied"),()=>toast("Copy was blocked by the browser"));return}
+  const g=e.target.closest("[data-go]");
+  if(g){e.preventDefault();go(g.dataset.go);return}
+  const p=e.target.closest("[data-sector]");
+  if(p){sectorSel=p.dataset.sector;store.set("pe-esg-sector",sectorSel);render();return}
+  if(e.target.id==="f-reset"){F={cat:"",sec:"",st:"",ap:"",ob:"",rec:"",sv:false};Q="";$("#q").value="";store.set("pe-esg-filters",F);render();return}
+  if(e.target.id==="copysaved"){const t=ITEMS.filter(i=>saved.has(i.id)).map(briefText).join("\n\n---\n\n");navigator.clipboard?.writeText(t).then(()=>toast("Saved briefs copied"),()=>toast("Copy was blocked by the browser"))}
+});
+document.addEventListener("change",e=>{
+  const m={"f-cat":"cat","f-sec":"sec","f-st":"st","f-ap":"ap","f-ob":"ob","f-rec":"rec"}[e.target.id];
+  if(m){F[m]=e.target.value;store.set("pe-esg-filters",F);const id=e.target.id;render();document.getElementById(id)?.focus()}
+  if(e.target.id==="f-sv"){F.sv=e.target.checked;store.set("pe-esg-filters",F);render();document.getElementById("f-sv")?.focus()}
+});
+let qt;
+$("#q").addEventListener("input",e=>{clearTimeout(qt);qt=setTimeout(()=>{Q=e.target.value.trim();if(Q&&!["all","regulations","climate","ehs","data-ai","social","governance","firms"].includes(route)){route="all";history.replaceState(null,"","#all")}render();$("#q").focus()},180)});
+addEventListener("hashchange",render);
+addEventListener("claude:export",e=>e.detail.setRows("#list",ITEMS.map(i=>({Headline:i.t,Date:fd(i.d),Category:CAT[i.c],Status:ST[i.s],"Applies to":i.a,Obligation:i.o,Basis:i.f,Summary:i.sum,"Why it matters":i.why,"Investment implications":i.inv,"Regulatory implications":i.reg,"Consulting relevance":i.con,"Recommended action":i.act,Source:i.src.map(s=>s[0]+" "+s[1]).join("; "),Saved:saved.has(i.id)?"Yes":"No"}))));
+render();
+}
+</script>
+</body>
+</html>
