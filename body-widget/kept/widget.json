@@ -1,0 +1,5 @@
+{"harness": "1.1", "name": "Body Check-in",
+"prompt": "Companion widget for my postpartum body journal: a start today's check-in button that opens my journal, a tap to mark today as done with my last seven days as dots, and one gentle practice for the day",
+"look": {"level": 3, "style": "Pebble row", "idea": "Whether today's body check-in is done", "hero": "today's state over seven pebbles, one per day", "verdict": "Done today", "archetype": "dots", "palette": "soft sage, deep sage, dusty blush", "type": "default, 28 bold"},
+"hosts": [], "location": false, "settings": [], "connector": null,
+"updates": [{"kind": "clock", "origin": "inferred", "every": 1440}]}
