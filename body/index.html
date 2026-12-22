@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Postpartum body journal</title>
+<meta name="claude:search" content="A private postpartum body and nervous system tracker. A short guided daily body scan records tension, pain, pelvic health, stress, sleep and movement on a tappable front-and-back body map, then builds weekly insights, monthly trend charts and gentle recovery suggestions, with export for a pelvic floor therapist. It looks like a calm wellness journal in warm cream, taupe, sage and dusty blush. Also known as a symptom diary, pain journal or recovery log.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Body journal">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap">
+<link rel="stylesheet" href="body.css">
+</head>
+<body>
+<nav id="nav" aria-label="Journal sections">
+  <div class="brand">Body journal</div>
+  <a href="#home" data-r="home"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5.5 9v11h13V9"/></svg><span class="s">Home</span><span class="l">Home</span></a>
+  <a href="#scan" data-r="scan"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.8-5"/></svg><span class="s">Scan</span><span class="l">Daily body scan</span></a>
+  <a href="#map" data-r="map"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.8" r="2.3"/><path d="M12 9c-3 0-5 .8-5 2.5L8.5 14 9 21h2l1-5 1 5h2l.5-7L17 11.5C17 9.8 15 9 12 9Z"/></svg><span class="s">Map</span><span class="l">Body tension map</span></a>
+  <a href="#week" data-r="week"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-14 15-15 0 10-6 15-14 15ZM5 19c3-4 6-7 10-9"/></svg><span class="s">Week</span><span class="l">Weekly insights</span></a>
+  <a href="#month" data-r="month"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 17.5 9 11.5l4 3.5 7.5-8.5"/><path d="M3.5 21h17"/></svg><span class="s">Month</span><span class="l">Monthly trends</span></a>
+  <a href="#journal" data-r="journal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 4h11a2 2 0 0 1 2 2v14h-11a2 2 0 0 1-2-2ZM9 8.5h6M9 12h6"/></svg><span class="s">Journal</span><span class="l">Recovery journal</span></a>
+</nav>
+<div id="notice"></div>
+<main id="view" tabindex="-1"><p class="muted pad">Opening your journal…</p></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="tip" aria-hidden="true"></div>
+<noscript>This journal needs JavaScript turned on.</noscript>
+<script src="analysis.js"></script>
+<script src="body.js"></script>
+</body>
+</html>

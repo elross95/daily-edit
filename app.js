@@ -604,8 +604,8 @@ function vPlan() {
 
 /* ---------- More, settings, glance, install ---------- */
 function vMore() {
-  const it = [['movement', 'move', 'Movement', 'Walks, Pilates, yoga, strength & recovery'], ['tasks', 'list', 'To-do', 'Daily, weekly, upcoming & recurring tasks'], ['plan', 'star', 'Priorities & planning', 'Top three, intentions, goals & weekly review'], ['glance', 'grid', 'Today at a glance', 'A widget-style summary for quick checks'], ['install', 'phone', 'Add to iPhone home screen', 'Install the app and set up quick access'], ['settings', 'gear', 'Settings & privacy', 'Categories, goals, passcode lock & backups']];
-  return `<div class="top"><h1>More</h1></div><div class="menu">${it.map(([r, i, t, d]) => `<a href="#${r}">${ic(i)}<span><b>${t}</b><small>${d}</small></span><span class="go">${ic('right')}</span></a>`).join('')}</div>`;
+  const it = [['body/', 'heart', 'Body journal', 'Postpartum body scan, tension map & weekly insights'], ['movement', 'move', 'Movement', 'Walks, Pilates, yoga, strength & recovery'], ['tasks', 'list', 'To-do', 'Daily, weekly, upcoming & recurring tasks'], ['plan', 'star', 'Priorities & planning', 'Top three, intentions, goals & weekly review'], ['glance', 'grid', 'Today at a glance', 'A widget-style summary for quick checks'], ['install', 'phone', 'Add to iPhone home screen', 'Install the app and set up quick access'], ['settings', 'gear', 'Settings & privacy', 'Categories, goals, passcode lock & backups']];
+  return `<div class="top"><h1>More</h1></div><div class="menu">${it.map(([r, i, t, d]) => `<a href="${r.endsWith('/') ? r : '#' + r}">${ic(i)}<span><b>${t}</b><small>${d}</small></span><span class="go">${ic('right')}</span></a>`).join('')}</div>`;
 }
 function vGlance() {
   const k = today(), p = prios(k).filter(x => x.text), up = upcoming(3), wi = wellItems(k), wd = wi.filter(i => i.done).length, open = todayTasks(k).filter(t => !t.done).length, dinner = ((D.meals[k] || {}).dinner || [])[0];
@@ -652,6 +652,8 @@ const MORE_R = ['more', 'movement', 'tasks', 'plan', 'settings', 'install', 'gla
 function render() {
   const v = $('#view');
   document.body.classList.toggle('locked', S.locked);
+  // The body journal is a separate page; it opens only once this app has been unlocked in the same tab.
+  try { S.locked ? sessionStorage.removeItem('bodyOk') : sessionStorage.setItem('bodyOk', '1'); } catch (e) {}
   document.body.classList.toggle('glance', S.route === 'glance');
   if (S.locked) { v.innerHTML = vLock(); setTimeout(() => $('#unlock-pin')?.focus(), 50); return; }
   const ae = document.activeElement, aeId = ae && ae.id, ss = ae && ae.selectionStart;

@@ -1,6 +1,6 @@
 /* The Daily Edit — offline support. Caches the app shell; your data lives in localStorage, never here. */
-const CACHE = 'daily-edit-v1';
-const SHELL = ['./', './index.html', './app.css', './app.js', './manifest.webmanifest', './icons/icon-192.png', './icons/apple-touch-icon.png'];
+const CACHE = 'daily-edit-v2';
+const SHELL = ['./', './index.html', './app.css', './app.js', './manifest.webmanifest', './body/', './body/index.html', './body/body.css', './body/analysis.js', './body/body.js', './icons/icon-192.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
