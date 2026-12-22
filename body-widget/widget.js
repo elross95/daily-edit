@@ -37,8 +37,10 @@ const IDEAS = [
   { t: "Lie down for a while", m: 10, how: "Lie on your side with a pillow between your knees. Let the bed hold your weight." },
   { t: "Lower the noise", m: 5, how: "Dim the lights and put your phone away. Sit somewhere quiet." },
 ];
-const { t, second, main, quiet, root, ground, ink, accent } = system({ ground: P("#DDE6D5", "#232B20"), well: P("#EDF2E8", "#30392C"), ink: P("#2C3527", "#EAF0E4"), gray: P("#2C3527CC", "#EAF0E4B3"), accent: P("#4F6B45", "#A9C09D") });
-const BLUSH = P("#F7E6E3", "#4A3335"), REST = { color: ink, opacity: 0.18 };
+// Dusk sky, warm sand and rose, in the serif of the person's own Home Screen.
+const { t, second, quiet, root, ground, ink, accent } = system({ ground: P("#2F4263", "#1C2740"), well: P("#3B5075", "#28365A"), ink: P("#F3E8D2", "#EFE2C8"), gray: P("#F3E8D2CC", "#EFE2C8BF"), accent: P("#EBD2A0", "#E3C890") });
+const RIDGE = P("#3A4F74", "#25324F"), PRINT = P("#F1E6D3", "#33405E"), SEPIA = P("#40352A", "#EFE2C8"), SEPIA2 = P("#40352ACC", "#EFE2C8BF"), ROSE = P("#DDA49C", "#D09A94");
+const serif = (s, font, o = {}) => t(s, font, "semibold", { design: "serif", ...o });
 const now = ctx => dayOf(ctx.now, ctx.timeZone);
 const did = (ctx, day) => !!ctx.state.log[day];
 const last = (ctx, n) => daysFrom(now(ctx) - n + 1, n);
@@ -57,33 +59,38 @@ widget = {
   leftOut: { small: ["another"], medium: ["another"] },
   render(ctx) {
     const f = ctx.family, isDone = did(ctx, now(ctx)), it = idea(ctx), gap = Spacer({ minLength: 0 });
-    const card = { ...root, spacing: 0, align: "leading" };
     const state = isDone ? "Done today" : "Today is open";
-    // The pebbles: 1 for each of the last 7 days, solid when checked in.
-    const pebble = (d, w, h) => Ellipse({ fill: did(ctx, d) ? accent : REST, width: w, height: h, accentable: did(ctx, d) });
-    const pebbles = (w, h, letters) => HStack({ spacing: 0, maxWidth: "infinity", ...(letters ? {} : { label: kept(ctx, 7) + " of the last 7 days checked in" }) }, last(ctx, 7).map((d, i) => [VStack({ spacing: 6, width: w }, pebble(d, w, h),
+    // The moons: 1 for each of the last 7 days. A full moon is a day checked in, a thin one is not. Today has a ring.
+    const arc = (cx, cy, r, from, to) => Array.from({ length: 19 }, (_, i) => { const a = (from + (to - from) * i / 18) * Math.PI / 180; return ["L", +(cx + r * Math.cos(a)).toFixed(3), +(cy + r * Math.sin(a)).toFixed(3)]; });
+    const CRESCENT = [...arc(0.5, 0.5, 0.48, 17, 253), ...arc(0.585, 0.415, 0.437, 238.9, 31.1), ["Z"]].map((q, i) => (i ? q : ["M", q[1], q[2]]));
+    const pad = w => (w < 14 ? 6 : 10);
+    const moon = (d, w) => did(ctx, d) ? Circle({ fill: accent, width: w, height: w, accentable: true }) : Path({ d: CRESCENT, fill: ROSE, opacity: 0.75, width: w, height: w });
+    const moons = (w, letters) => HStack({ spacing: 0, align: "top", maxWidth: "infinity", ...(letters ? {} : { label: kept(ctx, 7) + " of the last 7 days checked in" }) }, last(ctx, 7).map((d, i) => [VStack({ spacing: 6, width: w + pad(w) },
+      ZStack({ width: w + pad(w), height: w + pad(w) }, i === 6 ? Circle({ stroke: ink, lineWidth: 1.5, width: w + pad(w) - 2, height: w + pad(w) - 2 }) : null, moon(d, w)),
       letters ? (i === 6 ? t : second)(sayDay(d, ctx.locale, { weekday: "narrow" }), 13, i === 6 ? "bold" : { label: sayDay(d, ctx.locale, { weekday: "long" }) + (did(ctx, d) ? ", checked in" : ", no check-in") }, i === 6 ? { label: did(ctx, d) ? "Today, checked in" : "Today, open" } : undefined) : null), i < 6 ? Spacer({ minLength: 0 }) : null]));
+    // The ridge: 1 flat, quiet shape along the foot of the widget.
+    const W = ctx.width, H = ctx.height, h = Math.min(H * 0.5, 130);
+    const scene = (...kids) => ZStack({ align: "bottom", ...FULL, fullBleed: true, padding: 0, containerBackground: root.containerBackground, tint: root.tint, color: root.color, lineGap: 3 },
+      Path({ d: [["M", 0, 0.62], ["L", 0.1, 0.44], ["L", 0.17, 0.52], ["L", 0.3, 0.2], ["L", 0.37, 0.34], ["L", 0.43, 0.27], ["L", 0.55, 0.55], ["L", 0.66, 0.3], ["L", 0.78, 0], ["L", 0.86, 0.2], ["L", 0.91, 0.14], ["L", 1, 0.38], ["L", 1, 1], ["L", 0, 1], ["Z"]], fill: RIDGE, width: W, height: h }),
+      VStack({ ...FULL, spacing: 0, align: "leading", padding: 20 }, kids));
     const open = (label, o = {}) => Link(JOURNAL, HStack({ height: 40, padding: { horizontal: 16 }, background: ink, clip: "capsule", ...o }, t(label, 15, "semibold", { color: ground })));
     const mark = (o = {}) => quiet(isDone ? "Undo" : "Mark done", isDone ? "undo" : "done", {}, { height: 40, padding: 0, maxWidth: "infinity", ...o });
-    const row = HStack({ spacing: 8, maxWidth: "infinity", margin: { horizontal: -4, bottom: -4 } }, open(isDone ? "Open journal" : "Start check-in", { padding: 0, maxWidth: "infinity" }), mark());
-    const top = font => VStack({ align: "leading", spacing: 2 }, second("Body check-in"), t(state, font, "bold", { accentable: true }));
+    const row = HStack({ spacing: 8, maxWidth: "infinity", margin: { horizontal: -4, bottom: -4 } }, open(isDone ? "Open journal" : "Start check-in", { height: f === "medium" ? 36 : 40, padding: 0, maxWidth: "infinity" }), mark({ height: f === "medium" ? 36 : 40 }));
+    const top = font => VStack({ align: "leading", spacing: 2 }, second("Body check-in"), serif(state, font, { accentable: true }));
 
-    if (f === "small") return VStack(card, top(17), gap, pebbles(14, 11), gap,
+    if (f === "small") return scene(top(17), gap, moons(10), gap,
       HStack({ spacing: 8, maxWidth: "infinity", margin: { horizontal: -4, bottom: -4 } }, mark({ height: 36, font: 13 }), Link(JOURNAL, Icon("arrow-up-right", { label: "Open journal", font: 17, weight: "semibold", color: ground, width: 32, height: 32, background: ink, clip: "circle" }))));
-    // Medium: the same 7 pebbles in a circle, today at the top, around the day's mark.
-    const circle = (d, w) => ZStack({ width: d, height: d, label: kept(ctx, 7) + " of the last 7 days checked in" }, last(ctx, 7).map((day, i) => { const a = (i + 1) / 7 * 2 * Math.PI, r = (d - w) / 2; return Circle({ fill: did(ctx, day) ? accent : REST, width: w, height: w, offset: { x: r * Math.sin(a), y: -r * Math.cos(a) }, accentable: did(ctx, day) }); }),
-      isDone ? Icon("check", { font: 28, style: "bold", color: accent }) : Icon("leaf", { font: 28, style: "duotone", color: accent, fill: "#D9959B" }));
-    if (f === "medium") return VStack(card,
-      HStack({ spacing: 16, maxWidth: "infinity" }, circle(76, 19), VStack({ align: "leading", spacing: 6, maxWidth: "infinity", frameAlign: "leading" }, second("Body check-in"), t(state, 20, "bold"), second("Try: " + it.t))), gap, row);
+    if (f === "medium") return scene(HStack({ spacing: 8, align: "top", maxWidth: "infinity" }, VStack({ align: "leading", spacing: 6, maxWidth: "infinity", frameAlign: "leading" }, serif(state, 20, { accentable: true }), second("Try: " + it.t)), second("Body check-in", 15, { fixedSize: true })),
+      gap, moons(16), gap, row);
 
-    const practice = VStack({ align: "leading", spacing: 6, padding: f === "large" ? 12 : 16, background: BLUSH, cornerRadius: f === "extraWide" ? "concentric" : 16, maxWidth: "infinity", margin: { horizontal: f === "extraWide" ? 0 : -4 } },
-      HStack({ spacing: 8, maxWidth: "infinity" }, t(it.t, 17, "semibold", { maxWidth: "infinity", frameAlign: "leading" }), Button({ action: "another" }, Icon("arrow-clockwise", { label: "Another idea", font: 17, color: ink, width: 32, height: 32, frameAlign: "trailing" }))),
-      t(it.how, 15, "regular", { lineLimit: 3, height: 62, maxWidth: "infinity", frameAlign: "topLeading" }), second("About " + it.m + " min", 13));
+    const practice = VStack({ align: "leading", spacing: 6, padding: f === "large" ? 12 : 16, background: PRINT, cornerRadius: f === "extraWide" ? "concentric" : 16, maxWidth: "infinity", margin: { horizontal: f === "extraWide" ? 0 : -4 } },
+      HStack({ spacing: 8, maxWidth: "infinity" }, serif(it.t, 17, { color: SEPIA, maxWidth: "infinity", frameAlign: "leading" }), Button({ action: "another" }, Icon("arrow-clockwise", { label: "Another idea", font: 17, color: SEPIA, width: 32, height: 32, frameAlign: "trailing" }))),
+      t(it.how, 15, "regular", { color: SEPIA, lineLimit: 3, height: 62, maxWidth: "infinity", frameAlign: "topLeading" }), second("About " + it.m + " min", 13, { color: SEPIA2 }));
     const month = VStack({ align: "leading", spacing: 12, maxWidth: "infinity" }, HStack({ maxWidth: "infinity" }, t("Last 4 weeks", 15, "semibold"), Spacer(), second(count(kept(ctx, 28), "day"))),
-      Dots({ data: last(ctx, 28).map(d => did(ctx, d) ? 1 : 0), columns: 14, gap: 0.35, color: accent, empty: REST, today: 27, maxWidth: "infinity", label: kept(ctx, 28) + " of the last 28 days checked in" }));
-    if (f === "extraWide") return HStack({ ...card, spacing: 32 }, VStack({ ...FULL, spacing: 0, align: "leading" }, top(34), gap, pebbles(38, 30, true), gap, row), VStack({ ...FULL, spacing: 0, align: "leading" }, practice, gap, month));
-    if (f === "extraLarge") return VStack(card, top(34), gap, pebbles(38, 30, true), gap, practice, gap, month, gap, row);
-    return VStack(card, top(28), gap, pebbles(34, 26, true), gap, practice, gap, row);
+      Dots({ data: last(ctx, 28).map(d => did(ctx, d) ? 1 : 0), columns: 14, gap: 0.35, color: accent, empty: { color: ink, opacity: 0.2 }, today: 27, maxWidth: "infinity", label: kept(ctx, 28) + " of the last 28 days checked in" }));
+    if (f === "extraWide") return scene(HStack({ ...FULL, spacing: 32 }, VStack({ ...FULL, spacing: 0, align: "leading" }, top(34), gap, moons(28, true), gap, row), VStack({ ...FULL, spacing: 0, align: "leading" }, practice, gap, month)));
+    if (f === "extraLarge") return scene(top(34), gap, moons(28, true), gap, practice, gap, month, gap, row);
+    return scene(top(28), gap, moons(22, true), gap, practice, gap, row);
   },
   extraWide: ctx => widget.render(ctx),
   lockScreen: {
