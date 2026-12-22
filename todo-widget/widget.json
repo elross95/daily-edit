@@ -1,0 +1,4 @@
+{"skill": "0c962cd2.20d25a8a", "harness": "1.1", "name": "Moon To-Do", "prompt": "Build me a simple to-do list widget following the vibe and aesthetic of my Home Screen: dusk blue mountains, wheat-colored serif weather text, a crescent moon, celestial and quiet.",
+"look": {"level": 3, "style": "Moon fills", "idea": "What is left to do today", "hero": "The count left, a moon that fills", "archetype": "level", "palette": "dusk blue, wheat moon, cream words", "type": "serif, as their weather widget; count bold"},
+"hosts": [], "location": false, "settings": [], "connector": null, "feed": true,
+"updates": [{"kind": "chat", "origin": "inferred"}, {"kind": "clock", "origin": "inferred", "every": 1440}]}
